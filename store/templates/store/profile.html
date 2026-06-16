@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Angkor PC Shop</title>
+  <link rel="stylesheet" href="{% static 'store/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="profile-wrap">
+    <div class="profile-header">
+      <a href="{% url 'home' %}" class="profile-back"><i class="fa-solid fa-arrow-left"></i> Back to Shop</a>
+      <a href="{% url 'logout' %}" class="profile-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </div>
+    <div class="profile-body">
+      <div class="profile-sidebar">
+        <div class="profile-avatar-wrap">
+          {% if profile.photo %}
+            <img src="{{ profile.photo.url }}" alt="Profile" class="profile-avatar">
+          {% else %}
+            <div class="profile-avatar-placeholder"><i class="fa-solid fa-user"></i></div>
+          {% endif %}
+          <div class="profile-avatar-badge"><i class="fa-solid fa-camera"></i></div>
+        </div>
+        <h3>{{ user.first_name|default:user.username }}</h3>
+        <p class="profile-phone"><i class="fa-solid fa-phone"></i> {{ profile.phone }}</p>
+        <div class="profile-stats">
+          <div><span>0</span><small>Orders</small></div>
+          <div><span>0</span><small>Wishlist</small></div>
+        </div>
+      </div>
+      <div class="profile-main">
+        <div class="profile-section">
+          <h4><i class="fa-solid fa-pen-to-square"></i> Edit Profile</h4>
+          {% if messages %}
+            {% for msg in messages %}
+              <div class="auth-success"><i class="fa-solid fa-circle-check"></i> {{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="auth-field">
+              <label>Full Name</label>
+              <div class="auth-input-wrap">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" name="name" value="{{ user.first_name }}" placeholder="Your full name">
+              </div>
+            </div>
+            <div class="auth-field">
+              <label>Profile Photo</label>
+              <div class="auth-input-wrap file-wrap">
+                <i class="fa-solid fa-camera"></i>
+                <input type="file" name="photo" accept="image/*" id="photoInput" onchange="previewPhoto(this)">
+                <label for="photoInput" class="file-label">Choose Photo</label>
+              </div>
+            </div>
+            <button type="submit" class="auth-btn"><i class="fa-solid fa-floppy-disk"></i> Save Changes</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    function previewPhoto(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const avatar = document.querySelector('.profile-avatar, .profile-avatar-placeholder');
+          if (avatar) {
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            img.className = 'profile-avatar';
+            avatar.replaceWith(img);
+          }
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Angkor PC Shop</title>
+  <link rel="stylesheet" href="{% static 'store/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <h1>អង្គរ កំព្យូទ័រ</h1>
+        <p>ANGKOR PC SHOP</p>
+        <div class="auth-tagline">Cambodia's trusted computer store</div>
+      </div>
+      <div class="auth-features">
+        <div class="auth-feature"><i class="fa-solid fa-truck-fast"></i><span>Fast Delivery</span></div>
+        <div class="auth-feature"><i class="fa-solid fa-shield-halved"></i><span>Genuine Products</span></div>
+        <div class="auth-feature"><i class="fa-solid fa-tags"></i><span>Best Prices</span></div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-card-icon"><i class="fa-solid fa-user-plus"></i></div>
+        <h2>Create Account</h2>
+        <p class="auth-subtitle">Join Angkor PC Shop today</p>
+        {% if messages %}
+          {% for msg in messages %}
+            <div class="auth-error"><i class="fa-solid fa-circle-exclamation"></i> {{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <div class="auth-field">
+            <label>Full Name</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" name="name" placeholder="Your full name" required>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label>Phone Number</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-phone"></i>
+              <input type="text" name="phone" placeholder="093 000 000" required>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label>Password</label>
+            <div class="auth-input-wrap">
+              <i class="fa-solid fa-lock"></i>
+              <input type="password" name="password" id="password" placeholder="Create a password" required>
+              <i class="fa-solid fa-eye toggle-pw" onclick="togglePw()"></i>
+            </div>
+          </div>
+          <button type="submit" class="auth-btn"><i class="fa-solid fa-user-plus"></i> Create Account</button>
+        </form>
+        <div class="auth-divider"><span>or</span></div>
+        <a href="{% url 'login' %}" class="auth-alt-btn">Already have an account? Sign In</a>
+        <a href="{% url 'home' %}" class="auth-back"><i class="fa-solid fa-arrow-left"></i> Back to Shop</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    function togglePw() {
+      const inp = document.getElementById('password');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+  </script>
+</body>
+</html>
