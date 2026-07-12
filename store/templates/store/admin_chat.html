@@ -1,0 +1,121 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Customer Chat – TOS Admin</title>
+  <link rel="stylesheet" href="{% static 'store/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#f4f6f9;font-family:'Segoe UI',sans-serif}
+    .wrap{display:grid;grid-template-columns:280px 1fr;height:100vh}
+    .sidebar{background:#1a0a2e;color:#fff;display:flex;flex-direction:column}
+    .sb-header{padding:20px;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px;font-weight:700}
+    .user-list{flex:1;overflow-y:auto}
+    .user-item{padding:14px 20px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px}
+    .user-item:hover,.user-item.active{background:rgba(255,255,255,.08)}
+    .user-avatar{width:36px;height:36px;border-radius:50%;background:#7c3aed;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+    .user-name{font-size:13px;font-weight:600}
+    .user-preview{font-size:11px;color:#aaa}
+    .chat-area{display:flex;flex-direction:column}
+    .chat-header{background:#fff;padding:16px 20px;border-bottom:1px solid #e0e0e0;display:flex;align-items:center;gap:12px}
+    .chat-body{flex:1;padding:20px;overflow-y:auto;background:#f4f6f9}
+    .msg{display:flex;margin-bottom:12px}
+    .msg.sent{justify-content:flex-end}
+    .msg.received{justify-content:flex-start}
+    .msg-bubble{max-width:70%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.5}
+    .msg.sent .msg-bubble{background:#7c3aed;color:#fff;border-radius:16px 16px 4px 16px}
+    .msg.received .msg-bubble{background:#fff;color:#1a1a2e;border-radius:16px 16px 16px 4px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+    .msg-time{font-size:10px;color:#aaa;margin-top:4px}
+    .msg.sent .msg-time{text-align:right}
+    .chat-footer{background:#fff;padding:16px;border-top:1px solid #e0e0e0}
+    .chat-input-wrap{display:flex;gap:10px}
+    .chat-input{flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:24px;font-size:13px;outline:none}
+    .chat-input:focus{border-color:#7c3aed}
+    .send-btn{background:#7c3aed;color:#fff;border:none;border-radius:24px;padding:10px 20px;cursor:pointer;font-size:13px;font-weight:600}
+    .no-chat{flex:1;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:14px;flex-direction:column;gap:10px}
+    .back-btn{display:inline-flex;align-items:center;gap:6px;color:#7c3aed;text-decoration:none;font-size:13px;padding:8px 16px;background:#f3e8ff;border-radius:8px;margin-right:12px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <!-- LEFT: USER LIST -->
+  <div class="sidebar">
+    <div class="sb-header"><i class="fa-solid fa-comments"></i> Customer Chats</div>
+    <div class="user-list">
+      {% for u in users_with_messages %}
+      <a href="?user_id={{ u.id }}" style="text-decoration:none">
+        <div class="user-item {% if selected_user.id == u.id %}active{% endif %}">
+          {% if u.userprofile.photo %}
+          <img src="{{ u.userprofile.photo.url }}" class="user-avatar" style="object-fit:cover">
+          {% else %}
+          <img src="{% static 'store/img/default-avatar.svg' %}" class="user-avatar" style="object-fit:cover">
+          {% endif %}
+          <div>
+            <div class="user-name">{{ u.get_full_name|default:u.username }}</div>
+            <div class="user-preview">Click to view chat</div>
+          </div>
+        </div>
+      </a>
+      {% empty %}
+      <div style="padding:20px;color:#aaa;font-size:13px">No customer messages yet</div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- RIGHT: CHAT AREA -->
+  <div class="chat-area">
+    <div class="chat-header">
+      <a href="/accounts/admin-panel/" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+      {% if selected_user %}
+      {% if selected_user.userprofile.photo %}
+      <img src="{{ selected_user.userprofile.photo.url }}" style="width:36px;height:36px;border-radius:50%;object-fit:cover">
+      {% else %}
+      <img src="{% static 'store/img/default-avatar.svg' %}" style="width:36px;height:36px;border-radius:50%;object-fit:cover">
+      {% endif %}
+      <div>
+        <div style="font-weight:700;font-size:14px">{{ selected_user.get_full_name|default:selected_user.username }}</div>
+        <div style="font-size:12px;color:#888">Customer</div>
+      </div>
+      {% else %}
+      <div style="color:#888;font-size:14px">Select a customer to start chatting</div>
+      {% endif %}
+    </div>
+
+    {% if selected_user %}
+    <div class="chat-body" id="chat-body">
+      {% for msg in chat_messages %}
+      <div class="msg {% if msg.is_staff_reply %}sent{% else %}received{% endif %}">
+        <div>
+          <div class="msg-bubble">{{ msg.message }}</div>
+          <div class="msg-time">{{ msg.created_at|date:"d M H:i" }} — {% if msg.is_staff_reply %}You{% else %}{{ msg.sender.username }}{% endif %}</div>
+        </div>
+      </div>
+      {% empty %}
+      <div style="text-align:center;padding:40px;color:#aaa">No messages yet</div>
+      {% endfor %}
+    </div>
+    <div class="chat-footer">
+      <form method="post" class="chat-input-wrap">
+        {% csrf_token %}
+        <input type="hidden" name="user_id" value="{{ selected_user.id }}">
+        <input type="text" name="message" class="chat-input" placeholder="Reply to {{ selected_user.username }}..." autocomplete="off" required>
+        <button type="submit" class="send-btn"><i class="fa-solid fa-paper-plane"></i> Reply</button>
+      </form>
+    </div>
+    {% else %}
+    <div class="no-chat">
+      <i class="fa-solid fa-comments" style="font-size:48px;color:#ddd"></i>
+      <p>Select a customer from the left to view their chat</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+<script>
+  var chatBody = document.getElementById('chat-body');
+  if (chatBody) chatBody.scrollTop = chatBody.scrollHeight;
+</script>
+<script>setInterval(function(){ window.location.reload(); }, 5000);</script>
+</body>
+</html>

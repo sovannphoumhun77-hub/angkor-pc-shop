@@ -1,0 +1,181 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout – TOS TechHub</title>
+  <link rel="stylesheet" href="{% static 'store/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#f4f6f9;font-family:'Segoe UI',sans-serif}
+    .checkout-wrap{max-width:1000px;margin:40px auto;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    @media(max-width:700px){.checkout-wrap{grid-template-columns:1fr}}
+    .card{background:#fff;border-radius:16px;box-shadow:0 2px 16px rgba(0,0,0,0.08);overflow:hidden}
+    .card-header{background:#1a1a2e;color:#fff;padding:16px 20px;font-size:16px;font-weight:700}
+    .card-body{padding:20px}
+    .order-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0f0f0}
+    .order-item:last-child{border:none}
+    .order-item img{width:52px;height:52px;object-fit:cover;border-radius:8px}
+    .order-item-info{flex:1}
+    .order-item-info h4{font-size:13px;color:#1a1a2e}
+    .order-item-info p{font-size:12px;color:#888}
+    .order-item-price{font-weight:700;color:#2a6bd1;font-size:14px}
+    .total-box{background:#f8f9fa;border-radius:10px;padding:14px 16px;margin-top:16px}
+    .total-row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:#555}
+    .total-final{display:flex;justify-content:space-between;font-size:18px;font-weight:700;color:#1a1a2e;margin-top:8px;padding-top:8px;border-top:2px solid #e0e0e0}
+
+    /* PAYMENT */
+    .pay-title{font-size:14px;font-weight:600;color:#444;margin-bottom:10px}
+    .pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+    .pay-method{border:2px solid #e5e7eb;border-radius:10px;padding:12px;cursor:pointer;text-align:center;transition:.2s;position:relative}
+    .pay-method:hover{border-color:#2a6bd1;background:#f0f4ff}
+    .pay-method.selected{border-color:#2a6bd1;background:#f0f4ff}
+    .pay-method input{position:absolute;opacity:0}
+    .pay-method img{height:32px;object-fit:contain;margin-bottom:6px}
+    .pay-method span{font-size:12px;font-weight:600;color:#333;display:block}
+
+    .qr-box{display:none;text-align:center;background:#f8f9fa;border-radius:12px;padding:20px;margin-bottom:16px}
+    .qr-box.show{display:block}
+    .qr-box img{width:180px;height:180px;border-radius:8px;border:4px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,0.12)}
+    .qr-box p{font-size:13px;color:#555;margin-top:10px}
+    .qr-box strong{color:#1a1a2e;font-size:15px}
+
+    .place-btn{width:100%;padding:14px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:10px;font-size:17px;font-weight:700;cursor:pointer;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}
+    .place-btn:hover{opacity:.9}
+    .back-link{display:inline-block;margin-top:12px;color:#2a6bd1;font-size:14px;text-decoration:none}
+    .user-info{background:#f0f4ff;border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#444;display:flex;align-items:center;gap:8px}
+    .section-title{font-size:22px;font-weight:700;margin-bottom:6px;color:#1a1a2e}
+    .section-sub{font-size:14px;color:#888;margin-bottom:24px}
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="contact"><span><i class="fa-solid fa-phone"></i> 093 485 803</span><span><i class="fa-solid fa-envelope"></i> tos@gmail.com</span></div>
+  </div>
+  <header>
+    <div class="logo" onclick="window.location.href='/'" style="cursor:pointer"><h2>TOS</h2><p>TechHub Online Store</p></div>
+    <div style="flex:1"></div>
+    <a href="/cart/" style="text-decoration:none;color:white;display:flex;align-items:center;gap:8px"><i class="fa-solid fa-cart-shopping"></i> Back to Cart</a>
+  </header>
+
+  <div style="max-width:1000px;margin:32px auto;padding:0 20px">
+    <div class="section-title"><i class="fa-solid fa-credit-card"></i> Checkout</div>
+    <div class="section-sub">Complete your order by selecting a payment method</div>
+  </div>
+
+  <div class="checkout-wrap">
+
+    <!-- LEFT: ORDER SUMMARY -->
+    <div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-header"><i class="fa-solid fa-box"></i> Order Summary</div>
+        <div class="card-body">
+          <div class="user-info">
+            <i class="fa-solid fa-user"></i>
+            Ordering as: <strong>{{ request.user.get_full_name|default:request.user.username }}</strong>
+          </div>
+          {% for item in items %}
+          <div class="order-item">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+            <div class="order-item-info">
+              <h4>{{ item.product.name }}</h4>
+              <p>Qty: {{ item.quantity }}</p>
+            </div>
+            <div class="order-item-price">${{ item.subtotal }}</div>
+          </div>
+          {% endfor %}
+          <div class="total-box">
+            <div class="total-row"><span>Subtotal</span><span>${{ total }}</span></div>
+            <div class="total-row"><span>Shipping</span><span>Free</span></div>
+            <div class="total-final"><span>Total</span><span>${{ total }}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: PAYMENT -->
+    <div>
+      <div class="card">
+        <div class="card-header"><i class="fa-solid fa-wallet"></i> Payment Method</div>
+        <div class="card-body">
+
+          <div class="pay-title">Select your payment method:</div>
+          <div class="pay-methods">
+            <label class="pay-method selected" onclick="selectPay(this,'aba')">
+              <input type="radio" name="pay" value="aba" checked>
+              <div style="width:48px;height:48px;background:#d32f2f;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center">
+                <span style="color:#fff;font-weight:900;font-size:14px">ABA</span>
+              </div>
+              <span>ABA Bank</span>
+            </label>
+            <label class="pay-method" onclick="selectPay(this,'acleda')">
+              <input type="radio" name="pay" value="acleda">
+              <div style="width:48px;height:48px;background:#1565c0;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center">
+                <span style="color:#fff;font-weight:900;font-size:11px">ACLEDA</span>
+              </div>
+              <span>ACLEDA</span>
+            </label>
+            <label class="pay-method" onclick="selectPay(this,'wing')">
+              <input type="radio" name="pay" value="wing">
+              <div style="width:48px;height:48px;background:#e65100;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center">
+                <span style="color:#fff;font-weight:900;font-size:14px">Wing</span>
+              </div>
+              <span>Wing Bank</span>
+            </label>
+            <label class="pay-method" onclick="selectPay(this,'pipay')">
+              <input type="radio" name="pay" value="pipay">
+              <div style="width:48px;height:48px;background:#6a1b9a;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center">
+                <span style="color:#fff;font-weight:900;font-size:12px">Pi Pay</span>
+              </div>
+              <span>Pi Pay</span>
+            </label>
+          </div>
+
+          <!-- QR CODE BOX -->
+          <div class="qr-box show" id="qr-box">
+            <strong id="qr-title">Scan ABA QR to Pay</strong>
+            <br><br>
+            <!-- Replace src with your real QR image -->
+            <div style="width:180px;height:180px;background:#f0f0f0;border-radius:8px;margin:0 auto;display:flex;align-items:center;justify-content:center;border:4px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,0.12)">
+              <div style="text-align:center;color:#888">
+                <i class="fa-solid fa-qrcode" style="font-size:64px;color:#1a1a2e"></i>
+                <p style="font-size:11px;margin-top:8px">Add your QR image here</p>
+              </div>
+            </div>
+            <p style="margin-top:12px">Scan with your <strong id="qr-bank">ABA</strong> app</p>
+            <p style="font-size:12px;color:#888">Amount: <strong>${{ total }}</strong></p>
+          </div>
+
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="payment_method" id="payment_method" value="aba">
+            <button type="submit" class="place-btn">
+              <i class="fa-solid fa-check-circle"></i> Confirm Order — ${{ total }}
+            </button>
+          </form>
+          <a href="{% url 'cart' %}" class="back-link">← Back to Cart</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer style="margin-top:60px">
+    <div class="footer-bottom">&copy; 2026 TOS TechHub Online Store. All rights reserved.</div>
+  </footer>
+
+  <script>
+    function selectPay(el, method) {
+      document.querySelectorAll('.pay-method').forEach(function(m){ m.classList.remove('selected'); });
+      el.classList.add('selected');
+      document.getElementById('payment_method').value = method;
+      var names = {aba:'ABA', acleda:'ACLEDA', wing:'Wing Bank', pipay:'Pi Pay'};
+      document.getElementById('qr-title').textContent = 'Scan ' + names[method] + ' QR to Pay';
+      document.getElementById('qr-bank').textContent = names[method];
+      document.getElementById('qr-box').classList.add('show');
+    }
+  </script>
+</body>
+</html>

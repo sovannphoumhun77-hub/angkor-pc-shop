@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - Angkor PC Shop</title>
+  <title>Login - TOS TechHub Online Store</title>
   <link rel="stylesheet" href="{% static 'store/style.css' %}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -12,8 +12,8 @@
   <div class="auth-wrap">
     <div class="auth-left">
       <div class="auth-brand">
-        <h1>អង្គរ កំព្យូទ័រ</h1>
-        <p>ANGKOR PC SHOP</p>
+        <h1>TOS TechHub Online Store</h1>
+        <p>COMPUTER & TECHNOLOGY STORE</p>
         <div class="auth-tagline">Cambodia's trusted computer store</div>
       </div>
       <div class="auth-features">
@@ -35,10 +35,10 @@
         <form method="post">
           {% csrf_token %}
           <div class="auth-field">
-            <label>Phone Number</label>
+            <label>Username</label>
             <div class="auth-input-wrap">
               <i class="fa-solid fa-phone"></i>
-              <input type="text" name="username" placeholder="093 000 000" required>
+              <input type="text" name="username" placeholder="Enter your username" required>
             </div>
           </div>
           <div class="auth-field">

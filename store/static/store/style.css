@@ -118,7 +118,7 @@ nav button.active {
 }
 
 /* ===== PAGES (tab content) ===== */
-.page { display: none; animation: fadeIn 0.35s ease-in-out; }
+.page { display: none; }
 .page.active { display: block; }
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }

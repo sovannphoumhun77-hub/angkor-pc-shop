@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat Support – TOS TechHub</title>
+  <link rel="stylesheet" href="{% static 'store/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#f4f6f9;font-family:'Segoe UI',sans-serif}
+    .chat-wrap{max-width:700px;margin:40px auto;padding:0 20px}
+    .chat-header{background:#1a1a2e;color:#fff;padding:16px 20px;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:12px}
+    .chat-header i{font-size:20px;color:#22c55e}
+    .chat-header h3{font-size:16px;font-weight:700}
+    .chat-header p{font-size:12px;color:#aaa}
+    .online-dot{width:10px;height:10px;background:#22c55e;border-radius:50%;display:inline-block;margin-right:4px}
+    .chat-body{background:#fff;padding:20px;min-height:400px;max-height:500px;overflow-y:auto;border-left:1px solid #e0e0e0;border-right:1px solid #e0e0e0}
+    .msg{display:flex;margin-bottom:12px}
+    .msg.sent{justify-content:flex-end}
+    .msg.received{justify-content:flex-start}
+    .msg-bubble{max-width:70%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.5}
+    .msg.sent .msg-bubble{background:#2a6bd1;color:#fff;border-radius:16px 16px 4px 16px}
+    .msg.received .msg-bubble{background:#f0f0f0;color:#1a1a2e;border-radius:16px 16px 16px 4px}
+    .msg-time{font-size:10px;color:#aaa;margin-top:4px;text-align:right}
+    .msg.received .msg-time{text-align:left}
+    .msg-sender{font-size:11px;font-weight:700;margin-bottom:3px;color:#2a6bd1}
+    .chat-footer{background:#fff;padding:16px;border:1px solid #e0e0e0;border-top:none;border-radius:0 0 12px 12px}
+    .chat-input-wrap{display:flex;gap:10px}
+    .chat-input{flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:24px;font-size:13px;outline:none}
+    .chat-input:focus{border-color:#2a6bd1}
+    .send-btn{background:#2a6bd1;color:#fff;border:none;border-radius:24px;padding:10px 20px;cursor:pointer;font-size:13px;font-weight:600}
+    .send-btn:hover{background:#1a4fa0}
+    .empty-chat{text-align:center;padding:60px 20px;color:#888}
+    .empty-chat i{font-size:48px;color:#ddd;margin-bottom:12px;display:block}
+    .back-link{display:inline-block;margin-bottom:16px;color:#2a6bd1;font-size:14px;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="contact"><span><i class="fa-solid fa-phone"></i> 093 485 803</span></div>
+  </div>
+  <header>
+    <div class="logo" onclick="window.location.href='/'" style="cursor:pointer"><h2>TOS</h2><p>TechHub Online Store</p></div>
+    <div style="flex:1"></div>
+    <a href="/accounts/dashboard/" style="text-decoration:none;color:#fff;font-size:14px"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+  </header>
+
+  <div class="chat-wrap">
+    <a href="/accounts/dashboard/" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+    <div class="chat-header">
+      <i class="fa-solid fa-headset"></i>
+      <div>
+        <h3>TOS TechHub Support</h3>
+        <p><span class="online-dot"></span>Online — We reply within minutes</p>
+      </div>
+    </div>
+    <div class="chat-body" id="chat-body">
+      {% if not chat_messages %}
+      <div class="empty-chat">
+        <i class="fa-solid fa-comments"></i>
+        <p>No messages yet. Say hello! 👋</p>
+      </div>
+      {% else %}
+      {% for msg in chat_messages %}
+      <div class="msg {% if msg.sender == request.user %}sent{% else %}received{% endif %}">
+        <div>
+          {% if msg.sender != request.user %}
+          <div class="msg-sender">{{ msg.sender.get_full_name|default:msg.sender.username }}</div>
+          {% endif %}
+          <div class="msg-bubble">{{ msg.message }}</div>
+          <div class="msg-time">{{ msg.created_at|date:"d M H:i" }}</div>
+        </div>
+      </div>
+      {% endfor %}
+      {% endif %}
+    </div>
+    <div class="chat-footer">
+      <form method="post" class="chat-input-wrap">
+        {% csrf_token %}
+        <input type="text" name="message" class="chat-input" placeholder="Type your message..." autocomplete="off" required>
+        <button type="submit" class="send-btn"><i class="fa-solid fa-paper-plane"></i> Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    var chatBody = document.getElementById('chat-body');
+    chatBody.scrollTop = chatBody.scrollHeight;
+  </script>
+<script>setInterval(function(){ window.location.reload(); }, 5000);</script>
+</body>
+</html>

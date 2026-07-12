@@ -11,7 +11,7 @@
     *{box-sizing:border-box;margin:0;padding:0}
     body{background:#f4f6f9;font-family:inherit}
     .dash-wrap{display:flex;min-height:100vh}
-    .sidebar{width:240px;background:#1a1f2e;color:#fff;display:flex;flex-direction:column}
+    .sidebar{width:240px;background:#0a2a6e;color:#fff;display:flex;flex-direction:column}
     .sb-brand{padding:24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
     .sb-brand h2{font-size:20px;font-weight:700}
     .sb-brand p{font-size:12px;color:#8892a4;margin-top:2px}
@@ -59,6 +59,7 @@
       <a href="#" class="nav-item"><i class="fa-solid fa-bag-shopping"></i> My Orders</a>
       <a href="#" class="nav-item"><i class="fa-solid fa-heart"></i> Wishlist</a>
       <a href="{% url 'profile' %}" class="nav-item"><i class="fa-solid fa-user"></i> Profile</a>
+      <a href="/chat/" class="nav-item"><i class="fa-solid fa-comments"></i> Support Chat</a>
       <div class="nav-label">Shop</div>
       <a href="{% url 'home' %}" class="nav-item"><i class="fa-solid fa-store"></i> Back to Shop</a>
     </nav>

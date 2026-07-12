@@ -1,0 +1,128 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart – TOS TechHub</title>
+  <link rel="stylesheet" href="{% static 'store/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .cart-wrap { max-width: 900px; margin: 40px auto; padding: 0 20px; }
+    .cart-wrap h2 { font-size: 26px; margin-bottom: 24px; }
+    .cart-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+    .cart-table th { background: #1a1a2e; color: #fff; padding: 14px 16px; text-align: left; font-size: 14px; }
+    .cart-table td { padding: 14px 16px; border-bottom: 1px solid #f0f0f0; font-size: 14px; vertical-align: middle; }
+    .cart-table tr:last-child td { border-bottom: none; }
+    .qty-form { display: flex; gap: 8px; align-items: center; }
+    .qty-form input { width: 60px; padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+    .btn-update { background: #6c757d; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .btn-remove { background: #e53935; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .btn-checkout { display: inline-block; background: var(--primary, #2a6bd1); color: #fff; padding: 12px 32px; border-radius: 8px; font-size: 16px; font-weight: 700; text-decoration: none; margin-top: 16px; }
+    .cart-total { text-align: right; margin-top: 20px; font-size: 20px; font-weight: 700; }
+    .back-link { display: inline-block; margin-top: 12px; color: #2a6bd1; font-size: 14px; text-decoration: none; }
+    .alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+    .empty-cart { text-align: center; padding: 60px 20px; color: #888; font-size: 16px; }
+    .empty-cart i { font-size: 48px; margin-bottom: 16px; color: #ccc; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="contact">
+      <span><i class="fa-solid fa-phone"></i>093 485 803</span>
+      <span><i class="fa-solid fa-envelope"></i>tos@gmail.com</span>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo" onclick="window.location.href='/'" style="cursor:pointer">
+      <h2>TOS</h2>
+      <p>TechHub Online Store</p>
+    </div>
+    <div style="flex:1"></div>
+    <a href="/accounts/login/" style="text-decoration:none;color:white;display:flex;align-items:center;gap:8px;margin-right:16px">
+      <i class="fa-solid fa-user"></i>
+      {% if user.is_authenticated %}
+        <span><strong>{{ user.username }}</strong></span>
+      {% else %}
+        <span>Sign In</span>
+      {% endif %}
+    </a>
+    <a href="/orders/" style="text-decoration:none;color:white;margin-right:16px;font-size:14px">
+      <i class="fa-solid fa-box"></i> My Orders
+    </a>
+  </header>
+
+  <div class="cart-wrap">
+    <h2><i class="fa-solid fa-cart-shopping"></i> Your Cart</h2>
+
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="alert-success">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+
+    {% if items %}
+    <table class="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Unit Price</th>
+          <th>Quantity</th>
+          <th>Subtotal</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in items %}
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:12px">
+              <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="width:50px;height:50px;object-fit:cover;border-radius:8px">
+              <strong>{{ item.product.name }}</strong>
+            </div>
+          </td>
+          <td>${{ item.product.price }}</td>
+          <td>
+            <form method="post" action="{% url 'update_cart' item.product.pk %}" class="qty-form">
+              {% csrf_token %}
+              <input type="number" name="quantity" value="{{ item.quantity }}" min="0">
+              <button type="submit" class="btn-update">Update</button>
+            </form>
+          </td>
+          <td><strong>${{ item.subtotal }}</strong></td>
+          <td>
+            <form method="post" action="{% url 'remove_from_cart' item.product.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn-remove"><i class="fa-solid fa-trash"></i></button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="cart-total">Total: ${{ total }}</div>
+    <div style="text-align:right">
+      <a href="{% url 'checkout' %}" class="btn-checkout">Proceed to Checkout →</a>
+    </div>
+    <a href="/" class="back-link">← Continue Shopping</a>
+
+    {% else %}
+    <div class="empty-cart">
+      <div><i class="fa-solid fa-cart-shopping"></i></div>
+      <p>Your cart is empty.</p>
+      <a href="/" class="btn-checkout" style="margin-top:16px">Start Shopping</a>
+    </div>
+    {% endif %}
+  </div>
+
+  <footer style="margin-top:60px">
+    <div class="footer-bottom">&copy; 2026 TOS TechHub Online Store. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
