@@ -1,0 +1,41 @@
+#!/bin/bash
+echo "=================================================="
+echo "store/models.py"
+echo "=================================================="
+cat store/models.py 2>/dev/null || echo "(not found at store/models.py)"
+
+echo ""
+echo "=================================================="
+echo "accounts/models.py (in case Product/Order live here instead)"
+echo "=================================================="
+cat accounts/models.py 2>/dev/null || echo "(not found)"
+
+echo ""
+echo "=================================================="
+echo "Searching for files with 'dashboard' in the name..."
+echo "=================================================="
+find . -iname "*dashboard*" -not -path "*/.venv*" -not -path "*/venv*" -not -path "*/node_modules/*"
+
+echo ""
+echo "=================================================="
+echo "accounts/views.py"
+echo "=================================================="
+cat accounts/views.py 2>/dev/null || echo "(not found)"
+
+echo ""
+echo "=================================================="
+echo "store/views.py"
+echo "=================================================="
+cat store/views.py 2>/dev/null || echo "(not found)"
+
+echo ""
+echo "=================================================="
+echo "accounts/urls.py"
+echo "=================================================="
+cat accounts/urls.py 2>/dev/null || echo "(not found)"
+
+echo ""
+echo "=================================================="
+echo "store/urls.py"
+echo "=================================================="
+cat store/urls.py 2>/dev/null || echo "(not found)"

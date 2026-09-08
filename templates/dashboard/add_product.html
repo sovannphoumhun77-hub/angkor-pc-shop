@@ -1,0 +1,80 @@
+{% extends 'dashboard/admin_base.html' %}
+{% load static %}
+
+{% block title %}Add Product{% endblock %}
+
+{% block content %}
+<h4 class="fw-bold mb-4">Add New Product</h4>
+
+<div class="card">
+  <div class="card-body">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="row g-4">
+        <div class="col-md-6">
+          <label class="form-label">Product Name</label>
+          <input type="text" name="name" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Brand</label>
+          <input type="text" name="brand" class="form-control">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Category</label>
+          <input type="text" name="category" class="form-control" placeholder="e.g. Apple - Mac">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Product Image</label>
+          <input type="file" name="image" class="form-control" accept="image/*">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Price ($)</label>
+          <input type="number" step="0.01" name="price" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Cost Price ($)</label>
+          <input type="number" step="0.01" name="cost_price" class="form-control">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Discount (%)</label>
+          <input type="number" step="0.01" name="discount" class="form-control">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Stock Quantity</label>
+          <input type="number" name="stock_quantity" class="form-control" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">RAM</label>
+          <input type="text" name="ram" class="form-control" placeholder="e.g. 16GB">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">CPU</label>
+          <input type="text" name="cpu" class="form-control" placeholder="e.g. Apple M4">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">SSD</label>
+          <input type="text" name="ssd" class="form-control" placeholder="e.g. 512GB">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Screen</label>
+          <input type="text" name="screen" class="form-control" placeholder="e.g. 14.2&quot; Liquid Retina">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">GPU</label>
+          <input type="text" name="gpu" class="form-control" placeholder="e.g. 10-core GPU">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Ports / VGA</label>
+          <input type="text" name="vga" class="form-control" placeholder="e.g. USB-C / Thunderbolt">
+        </div>
+      </div>
+      <div class="mt-6 d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+          <i class="bx bx-plus me-1"></i> Add Product
+        </button>
+        <a href="{% if request.user.is_superuser %}{% url 'admin_dashboard' %}{% else %}{% url 'staff_dashboard' %}{% endif %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock content %}

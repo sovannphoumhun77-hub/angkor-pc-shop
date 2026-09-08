@@ -1,326 +1,236 @@
+{% extends 'dashboard/admin_base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Admin Dashboard</title>
-  <link rel="stylesheet" href="{% static 'store/style.css' %}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{background:#f4f6f9}
-    .dash-wrap{display:flex;min-height:100vh}
-    .sidebar{width:240px;background:#1a0a2e;color:#fff;display:flex;flex-direction:column}
-    .sb-brand{padding:24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
-    .sb-brand h2{font-size:20px;font-weight:700}
-    .sb-brand p{font-size:12px;color:#a78bfa;margin-top:2px}
-    .sb-user{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px}
-    .avatar{width:38px;height:38px;border-radius:50%;background:#7c3aed;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-    .sb-user p{font-size:13px;font-weight:600}
-    .sb-user span{font-size:11px;color:#a78bfa}
-    .sb-nav{padding:12px 0;flex:1}
-    .nav-label{font-size:10px;color:#a78bfa;text-transform:uppercase;letter-spacing:1px;padding:8px 20px 4px}
-    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;color:#c4b5fd;font-size:13px;text-decoration:none;transition:.2s;border-left:3px solid transparent}
-    .nav-item:hover,.nav-item.active{background:rgba(255,255,255,.07);color:#fff;border-left-color:#7c3aed}
-    .sb-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08)}
-    .logout{display:flex;align-items:center;gap:8px;color:#e55;font-size:13px;text-decoration:none}
-    .main{flex:1;padding:30px}
-    .page-hdr{margin-bottom:24px}
-    .page-hdr h1{font-size:22px;font-weight:700;color:#1a1f2e}
-    .page-hdr p{color:#6b7280;font-size:14px;margin-top:4px}
-    .badge{display:inline-block;background:#f3e8ff;color:#7c3aed;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;margin-left:8px}
-    .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px}
-    .stat-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-    .stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
-    .stat-card h3{font-size:24px;font-weight:700;color:#1a1f2e}
-    .stat-card p{font-size:12px;color:#6b7280;margin-top:2px}
-    .i-blue{background:#e8f0fb;color:#2a6bd1}
-    .i-purple{background:#f3e8ff;color:#7c3aed}
-    .i-green{background:#e8f5e9;color:#2e7d32}
-    .i-red{background:#fdecea;color:#c62828}
-    .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:20px}
-    .action{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px;border-radius:10px;border:1.5px solid #e5e7eb;background:#fff;text-decoration:none;transition:.2s;color:#1a1f2e;font-size:12px;font-weight:500;text-align:center}
-    .action:hover{border-color:#7c3aed;background:#faf5ff}
-    .action i{font-size:20px;color:#7c3aed}
-    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-    .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-    .card h4{font-size:15px;font-weight:600;color:#1a1f2e;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #f0f0f0}
-    .urow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f9f9f9}
-    .urow:last-child{border:none}
-    .mini-av{width:30px;height:30px;border-radius:50%;background:#e8f0fb;color:#2a6bd1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
-    .urow-info p{font-size:13px;font-weight:500;color:#1a1f2e}
-    .urow-info span{font-size:11px;color:#9ca3af}
-    .prow{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f9f9f9;font-size:13px}
-    .prow:last-child{border:none}
-    .sbadge{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500}
-    .in{background:#e8f5e9;color:#2e7d32}
-    .out{background:#fdecea;color:#c62828}
-  
-    .notif-bell{position:relative;display:inline-block;cursor:pointer;margin-left:16px}
-    .notif-bell i{font-size:20px;color:#fff}
-    .notif-badge{position:absolute;top:-8px;right:-8px;background:#e53935;color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:pulse 1.5s infinite}
-    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
-    .notif-dropdown{display:none;position:absolute;right:-10px;top:35px;width:320px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.15);z-index:999;overflow:hidden}
-    .notif-dropdown.show{display:block}
-    .notif-header{background:#1a0a2e;color:#fff;padding:12px 16px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-    .notif-item{padding:12px 16px;border-bottom:1px solid #f5f5f5;font-size:12px;cursor:pointer}
-    .notif-item:hover{background:#f8f9fa}
-    .notif-item strong{color:#1a1f2e;font-size:13px;display:block;margin-bottom:2px}
-    .notif-item span{color:#888}
-    .notif-empty{padding:20px;text-align:center;color:#888;font-size:13px}
 
-  
-    .toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
-    .toast{background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.15);padding:16px;width:320px;display:flex;align-items:flex-start;gap:12px;animation:slideIn 0.4s ease;border-left:4px solid #7c3aed}
-    .toast.hide{animation:slideOut 0.4s ease forwards}
-    @keyframes slideIn{from{transform:translateX(350px);opacity:0}to{transform:translateX(0);opacity:1}}
-    @keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(350px);opacity:0}}
-    .toast-icon{width:40px;height:40px;border-radius:10px;background:#f3e8ff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .toast-icon i{color:#7c3aed;font-size:18px}
-    .toast-body{flex:1}
-    .toast-title{font-size:14px;font-weight:700;color:#1a1f2e;margin-bottom:2px}
-    .toast-msg{font-size:12px;color:#666}
-    .toast-time{font-size:11px;color:#aaa;margin-top:4px}
-    .toast-close{background:none;border:none;color:#aaa;cursor:pointer;font-size:18px;padding:0;line-height:1}
-    .toast-close:hover{color:#333}
-    .toast-progress{height:3px;background:#7c3aed;border-radius:2px;margin-top:10px;animation:progress 5s linear forwards}
-    @keyframes progress{from{width:100%}to{width:0%}}
+{% block title %}Dashboard{% endblock %}
 
-  </style>
-</head>
-<body>
-<div class="dash-wrap">
-  <aside class="sidebar">
-    <div class="sb-brand"><h2>TOS Admin</h2><p>Full Control Panel</p></div>
-    <div class="sb-user">
-      <div class="avatar">{{ user.username|first|upper }}</div>
-      <div><p>{{ user.username }}</p><span>Administrator</span></div>
-    </div>
-    <nav class="sb-nav">
-      <div class="nav-label">Overview</div>
-      <a href="#" class="nav-item active"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
-      <div class="nav-label">Manage</div>
-      <a href="/admin/store/product/" class="nav-item"><i class="fa-solid fa-box"></i> Products</a>
-      <a href="/admin/auth/user/" class="nav-item"><i class="fa-solid fa-users"></i> Users</a>
-      <a href="#" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> Orders</a>
-      <a href="/admin/" class="nav-item"><i class="fa-solid fa-screwdriver-wrench"></i> Django Admin</a>
-      <a href="/admin-chat/" class="nav-item"><i class="fa-solid fa-comments"></i> Customer Chat</a>
-      <div class="nav-label">Site</div>
-      <a href="{% url 'home' %}" class="nav-item"><i class="fa-solid fa-store"></i> View Shop</a>
-      <a href="{% url 'staff_dashboard' %}" class="nav-item"><i class="fa-solid fa-users-gear"></i> Staff Panel</a>
-    </nav>
-    
-      <div class="notif-bell" onclick="toggleNotif()">
-        <i class="fa-solid fa-bell"></i>
-        {% if pending_orders > 0 %}
-        <div class="notif-badge" id="notif-count">{{ pending_orders }}</div>
-        {% endif %}
-        <div class="notif-dropdown" id="notif-dropdown">
-          <div class="notif-header">
-            <span><i class="fa-solid fa-bell"></i> New Orders</span>
-            <span style="background:#e53935;padding:2px 8px;border-radius:10px">{{ pending_orders }} Pending</span>
-          </div>
-          {% for order in orders %}
-          {% if order.status == 'pending' %}
-          <div class="notif-item">
-            <strong><i class="fa-solid fa-bag-shopping" style="color:#7c3aed"></i> Order #{{ order.id }} — ${{ order.total_price }}</strong>
-            <span>{{ order.user.username }} · {{ order.created_at|date:"d M Y H:i" }}</span>
-            <div style="margin-top:4px">
-              {% for item in order.items.all %}
-              <span style="background:#f3e8ff;color:#7c3aed;padding:2px 6px;border-radius:4px;font-size:11px;margin-right:4px">{{ item.quantity }}x {{ item.product.name }}</span>
-              {% endfor %}
-            </div>
-          </div>
-          {% endif %}
-          {% empty %}
-          <div class="notif-empty">No pending orders</div>
-          {% endfor %}
+{% block content %}
+<div class="row g-6 mb-6">
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <span class="avatar-initial rounded-3 bg-label-success p-2"><i class="icon-base bx bx-trending-up icon-lg"></i></span>
         </div>
-      </div>
-
-    <div class="sb-footer"><a href="{% url 'logout' %}" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
-  </aside>
-  <main class="main">
-    <div class="page-hdr">
-      <h1>Admin Dashboard <span class="badge">Superuser</span></h1>
-      <p>Full control over TOS TechHub</p>
-    </div>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="stat-icon i-blue"><i class="fa-solid fa-box"></i></div><h3>{{ total_products }}</h3><p>Total Products</p></div>
-      <div class="stat-card"><div class="stat-icon i-purple"><i class="fa-solid fa-users"></i></div><h3>{{ total_users }}</h3><p>Total Users</p></div>
-      <div class="stat-card"><div class="stat-icon i-green"><i class="fa-solid fa-circle-check"></i></div><h3>{{ in_stock }}</h3><p>In Stock</p></div>
-      <div class="stat-card"><div class="stat-icon i-red"><i class="fa-solid fa-triangle-exclamation"></i></div><h3>{{ low_stock }}</h3><p>Out of Stock</p></div>
-    </div>
-    <div class="actions">
-      <a href="/admin/store/product/add/" class="action"><i class="fa-solid fa-plus"></i> Add Product</a>
-      <a href="/admin/auth/user/add/" class="action"><i class="fa-solid fa-user-plus"></i> Add User</a>
-      <a href="/admin/store/product/" class="action"><i class="fa-solid fa-box"></i> Products</a>
-      <a href="/admin/auth/user/" class="action"><i class="fa-solid fa-users"></i> Users</a>
-      <a href="/admin/" class="action"><i class="fa-solid fa-screwdriver-wrench"></i> Django Admin</a>
-    </div>
-    <div class="grid2">
-      <div class="card">
-        <h4><i class="fa-solid fa-user-plus"></i> Recent Users</h4>
-        {% for u in recent_users %}
-        <div class="urow">
-          <div class="mini-av">{{ u.username|first|upper }}</div>
-          <div class="urow-info">
-            <p>{{ u.username }}</p>
-            <span>{{ u.date_joined|date:"d M Y" }} {% if u.is_superuser %}· Admin{% elif u.is_staff %}· Staff{% else %}· User{% endif %}</span>
-          </div>
-        </div>
-        {% empty %}<p style="color:#9ca3af;font-size:13px">No users yet</p>{% endfor %}
-      </div>
-      <div class="card">
-        <h4><i class="fa-solid fa-box"></i> Recent Products</h4>
-        {% for p in products %}
-        <div class="prow">
-          <span>{{ p.name }}</span>
-          <span class="sbadge {% if p.in_stock %}in{% else %}out{% endif %}">{% if p.in_stock %}In Stock{% else %}Out{% endif %}</span>
-        </div>
-        {% empty %}<p style="color:#9ca3af;font-size:13px">No products yet</p>{% endfor %}
+        <p class="mb-1 text-body-secondary">Profit</p>
+        <h4 class="mb-0">${{ profit }}</h4>
       </div>
     </div>
-  
-    <!-- ORDERS SECTION -->
-    <div class="card" style="margin-top:20px">
-      <h4><i class="fa-solid fa-bag-shopping"></i> Recent Orders
-        {% if pending_orders > 0 %}
-        <span style="background:#e53935;color:#fff;border-radius:20px;padding:2px 10px;font-size:12px;margin-left:8px">{{ pending_orders }} New</span>
-        {% endif %}
-      </h4>
-      {% if orders %}
-      <table style="width:100%;border-collapse:collapse;font-size:13px">
-        <thead>
-          <tr style="background:#f8f9fa">
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Order ID</th>
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Customer</th>
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Items</th>
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Total</th>
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Date</th>
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for order in orders %}
-          <tr style="border-bottom:1px solid #f5f5f5">
-            <td style="padding:10px;font-weight:700;color:#7c3aed">#{{ order.id }}</td>
-            <td style="padding:10px">{{ order.user.username }}</td>
-            <td style="padding:10px">
-              {% for item in order.items.all %}
-                <div style="font-size:12px">{{ item.quantity }}x {{ item.product.name }}</div>
-              {% endfor %}
-            </td>
-            <td style="padding:10px;font-weight:700;color:#2e7d32">${{ order.total_price }}</td>
-            <td style="padding:10px;color:#888;font-size:12px">{{ order.created_at|date:"d M Y H:i" }}</td>
-            <td style="padding:10px">
-              <span style="background:{% if order.status == 'pending' %}#fff3cd;color:#856404{% elif order.status == 'completed' %}#d4edda;color:#155724{% elif order.status == 'cancelled' %}#fdecea;color:#c62828{% else %}#e8f0fb;color:#2a6bd1{% endif %};padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600">
-                {{ order.status|capfirst }}
-              </span>
-            </td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      {% else %}
-      <p style="color:#9ca3af;font-size:13px;text-align:center;padding:20px">No orders yet</p>
-      {% endif %}
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <span class="avatar-initial rounded-3 bg-label-info p-2"><i class="icon-base bx bx-dollar-circle icon-lg"></i></span>
+        </div>
+        <p class="mb-1 text-body-secondary">Total Revenue</p>
+        <h4 class="mb-0">${{ total_revenue }}</h4>
+      </div>
     </div>
-
-</main>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <span class="avatar-initial rounded-3 bg-label-warning p-2"><i class="icon-base bx bx-package icon-lg"></i></span>
+        </div>
+        <p class="mb-1 text-body-secondary">Total Orders</p>
+        <h4 class="mb-0">{{ total_orders }}</h4>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 col-lg-3">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <span class="avatar-initial rounded-3 bg-label-primary p-2"><i class="icon-base bx bx-cube icon-lg"></i></span>
+        </div>
+        <p class="mb-1 text-body-secondary">Total Products</p>
+        <h4 class="mb-0">{{ total_products }}</h4>
+      </div>
+    </div>
+  </div>
 </div>
 
-<script>
-function toggleNotif() {
-  var dd = document.getElementById('notif-dropdown');
-  dd.classList.toggle('show');
-}
-document.addEventListener('click', function(e) {
-  if (!e.target.closest('.notif-bell')) {
-    var dd = document.getElementById('notif-dropdown');
-    if (dd) dd.classList.remove('show');
-  }
-});
-// Auto refresh every 30 seconds
-setInterval(function() {
-  fetch(window.location.href)
-    .then(function(r) { return r.text(); })
-    .then(function(html) {
-      var parser = new DOMParser();
-      var doc = parser.parseFromString(html, 'text/html');
-      var newCount = doc.getElementById('notif-count');
-      var oldCount = document.getElementById('notif-count');
-      if (newCount && oldCount) {
-        oldCount.textContent = newCount.textContent;
-      }
-    });
-}, 30000);
-</script>
-
-
-<!-- TOAST CONTAINER -->
-<div class="toast-container" id="toast-container"></div>
-
-<script>
-var lastOrderCount = {{ pending_orders }};
-
-function showToast(title, msg, orderId) {
-  var container = document.getElementById('toast-container');
-  var toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.innerHTML = `
-    <div class="toast-icon"><i class="fa-solid fa-bag-shopping"></i></div>
-    <div class="toast-body">
-      <div class="toast-title">${title}</div>
-      <div class="toast-msg">${msg}</div>
-      <div class="toast-time">Just now</div>
-      <div class="toast-progress"></div>
+<div class="card mb-6">
+  <div class="card-header">
+    <h5 class="card-title mb-0">Quick Actions</h5>
+  </div>
+  <div class="card-body">
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <a href="{% url 'add_product' %}" class="d-flex flex-column align-items-center justify-content-center gap-2 p-4 rounded border text-decoration-none text-body">
+          <i class="icon-base bx bx-plus icon-lg text-primary"></i>
+          <span class="fw-medium">Add Product</span>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="/admin/store/product/" class="d-flex flex-column align-items-center justify-content-center gap-2 p-4 rounded border text-decoration-none text-body">
+          <i class="icon-base bx bx-cube icon-lg text-primary"></i>
+          <span class="fw-medium">Products</span>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="{% url 'admin_crm' %}" class="d-flex flex-column align-items-center justify-content-center gap-2 p-4 rounded border text-decoration-none text-body">
+          <i class="icon-base bx bx-group icon-lg text-primary"></i>
+          <span class="fw-medium">Customers</span>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="{% url 'home' %}" class="d-flex flex-column align-items-center justify-content-center gap-2 p-4 rounded border text-decoration-none text-body">
+          <i class="icon-base bx bx-store icon-lg text-primary"></i>
+          <span class="fw-medium">View Shop</span>
+        </a>
+      </div>
     </div>
-    <button class="toast-close" onclick="dismissToast(this)">&#x2715;</button>
-  `;
-  container.appendChild(toast);
-  setTimeout(function() { dismissToast(toast.querySelector('.toast-close')); }, 5000);
-}
+  </div>
+</div>
 
-function dismissToast(btn) {
-  var toast = btn.closest('.toast');
-  toast.classList.add('hide');
-  setTimeout(function() { toast.remove(); }, 400);
-}
+<div class="row g-6 mb-6">
+  <div class="col-lg-8">
+    <div class="card h-100">
+      <div class="card-header">
+        <h5 class="card-title mb-0">Sales vs Restock Cost (Last 30 Days)</h5>
+      </div>
+      <div class="card-body">
+        <div id="totalRevenueChart"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card h-100">
+      <div class="card-header">
+        <h5 class="card-title mb-0">Cash Flow</h5>
+      </div>
+      <div class="card-body d-flex flex-column justify-content-center h-100">
+        <div class="d-flex align-items-center mb-6">
+          <span class="avatar-initial rounded-3 bg-label-primary p-2 me-3"><i class="icon-base bx bx-dollar icon-md"></i></span>
+          <div>
+            <small class="text-body-secondary d-block">Net Cash Flow</small>
+            <h5 class="mb-0">${{ cash_flow }}</h5>
+          </div>
+        </div>
+        <div class="d-flex align-items-center mb-6">
+          <span class="avatar-initial rounded-3 bg-label-info p-2 me-3"><i class="icon-base bx bx-wallet icon-md"></i></span>
+          <div>
+            <small class="text-body-secondary d-block">Restock Cost</small>
+            <h5 class="mb-0">${{ total_restock_cost }}</h5>
+          </div>
+        </div>
+        <div class="d-flex align-items-center">
+          <span class="avatar-initial rounded-3 bg-label-{% if low_stock > 0 %}danger{% else %}success{% endif %} p-2 me-3"><i class="icon-base bx bx-box icon-md"></i></span>
+          <div>
+            <small class="text-body-secondary d-block">Inventory Health</small>
+            <h6 class="mb-0"><span class="text-success">{{ in_stock }} in stock</span> · <span class="{% if low_stock > 0 %}text-danger{% else %}text-body-secondary{% endif %}">{{ low_stock }} low stock</span></h6>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
-function checkNewOrders() {
-  fetch('/api/orders/')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      var newCount = data.pending_count;
-      if (newCount > lastOrderCount) {
-        var diff = newCount - lastOrderCount;
-        showToast(
-          '�� New Order Received!',
-          diff + ' new order(s) are waiting to be processed.',
-          data.latest_order_id
-        );
-        var badge = document.getElementById('notif-count');
-        if (badge) badge.textContent = newCount;
-        lastOrderCount = newCount;
-      }
-    })
-    .catch(function() {});
-}
+<div class="row g-6">
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-header">
+        <h5 class="card-title mb-0">Inventory by Brand</h5>
+      </div>
+      <div class="card-body">
+        <div id="brandChart"></div>
+      </div>
+    </div>
+  </div>
 
-// Show on load if there are pending orders
-window.addEventListener('load', function() {
-  if (lastOrderCount > 0) {
-    showToast(
-      '🔔 ' + lastOrderCount + ' Pending Order(s)',
-      'You have orders waiting to be processed!',
-      null
-    );
+  <div class="col-md-4">
+    <div class="card h-100">
+      <div class="card-header"><h5 class="card-title m-0">Customers</h5></div>
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-6">
+          <span class="avatar-initial rounded-3 bg-label-secondary p-2 me-3"><i class="icon-base bx bx-group icon-md"></i></span>
+          <div>
+            <small class="text-body-secondary d-block">Total Users</small>
+            <h5 class="mb-0">{{ total_users }}</h5>
+          </div>
+        </div>
+        <h6 class="mb-3">Recent Signups</h6>
+        <ul class="p-0 m-0 list-unstyled">
+          {% for u in recent_users %}
+          <li class="d-flex align-items-center mb-3">
+            <span class="avatar-initial rounded-circle bg-label-primary me-3" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center">{{ u.username|first|upper }}</span>
+            <div>
+              <h6 class="mb-0" style="font-size:14px">{{ u.get_full_name|default:u.username }}</h6>
+              <small class="text-body-secondary">{{ u.date_joined|date:"d M Y" }}</small>
+            </div>
+          </li>
+          {% empty %}
+          <li class="text-body-secondary">No users yet</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4" id="recent-orders">
+    <div class="card h-100">
+      <div class="card-header"><h5 class="card-title m-0">Recent Orders</h5></div>
+      <div class="card-body">
+        <ul class="p-0 m-0 list-unstyled">
+          {% for order in orders|slice:":6" %}
+          <li class="d-flex align-items-center justify-content-between mb-4">
+            <div class="d-flex align-items-center">
+              <span class="avatar-initial rounded-3 bg-label-{% if order.status == 'completed' %}success{% elif order.status == 'pending' %}warning{% else %}secondary{% endif %} p-2 me-3">
+                <i class="icon-base bx bx-package"></i>
+              </span>
+              <div>
+                <small class="d-block text-body-secondary">Order #{{ order.id }}</small>
+                <h6 class="mb-0" style="font-size:14px">{{ order.status|title }}</h6>
+              </div>
+            </div>
+            <h6 class="mb-0">${{ order.total_price }}</h6>
+          </li>
+          {% empty %}
+          <li class="text-body-secondary">No orders yet</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script src="{% static 'store/admin/vendor/libs/apex-charts/apexcharts.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var chartLabels = {{ chart_labels|safe }};
+  var chartSales = {{ chart_sales|safe }};
+  var chartRestock = {{ chart_restock|safe }};
+  var brandLabels = {{ brand_labels|safe }};
+  var brandCounts = {{ brand_counts|safe }};
+
+  if (document.querySelector('#totalRevenueChart')) {
+    new ApexCharts(document.querySelector('#totalRevenueChart'), {
+      chart: { type: 'area', height: 320, toolbar: { show: false } },
+      series: [
+        { name: 'Sales', data: chartSales },
+        { name: 'Restock Cost', data: chartRestock }
+      ],
+      xaxis: { categories: chartLabels },
+      colors: ['#696cff', '#ff6b6b'],
+      stroke: { curve: 'smooth', width: 2 },
+      fill: { type: 'gradient', gradient: { opacityFrom: 0.4, opacityTo: 0.05 } },
+      dataLabels: { enabled: false },
+      legend: { position: 'top' }
+    }).render();
+  }
+
+  if (document.querySelector('#brandChart')) {
+    new ApexCharts(document.querySelector('#brandChart'), {
+      chart: { type: 'donut', height: 300 },
+      series: brandCounts,
+      labels: brandLabels,
+      colors: ['#696cff', '#03c3ec', '#ffab00', '#ff3e1d', '#71dd37', '#8592a3']
+    }).render();
   }
 });
-
-setInterval(checkNewOrders, 30000);
 </script>
-
-</body>
-</html>
+{% endblock %}

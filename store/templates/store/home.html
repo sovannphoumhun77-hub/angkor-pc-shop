@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Techhub Online Store</title>
+  <title>Angkor PC Shop</title>
   <link rel="stylesheet" href="{% static 'store/style.css' %}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -15,7 +15,7 @@
     <div class="contact">
       <span><i class="fa-solid fa-phone"></i>093 485 803</span>
       <span><i class="fa-solid fa-phone"></i>096 795 6350</span>
-      <span><i class="fa-solid fa-envelope"></i>tos@gmail.com</span>
+      <span><i class="fa-solid fa-envelope"></i>Angkorshop@gmail.com</span>
     </div>
     <div class="socials">
       <i class="fa-brands fa-facebook"></i>
@@ -28,8 +28,8 @@
   <!-- HEADER -->
   <header>
     <div class="logo">
-      <h2>TOS</h2>
-      <p>TechHub Online Store</p>
+      <h2>APS</h2>
+      <p>Angkor PC Shop</p>
     </div>
 
     <form class="search-box" method="get" action="/" style="position:relative;flex:1;margin:0 20px">
@@ -88,7 +88,7 @@
       </aside>
 
       <section class="banner">
-        <img src="{% static 'store/images/Mac.jpeg' %}" alt="TOS TechHub Online Store Banner">
+        <img src="{% static 'store/images/Mac.jpeg' %}" alt="Angkor PC Shop Banner">
       </section>
     </div>
 
@@ -112,6 +112,12 @@
           {% if product.category %}<div class="category-tag">{{ product.category }}</div>{% endif %}
           <h3>{{ product.name }}</h3>
           <p>{{ product.description }}</p>
+          <div class="spec-tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:11px;color:#555">
+            {% if product.cpu %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-microchip"></i> {{ product.cpu }}</span>{% endif %}
+            {% if product.ram %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-memory"></i> {{ product.ram }}</span>{% endif %}
+            {% if product.ssd %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-hard-drive"></i> {{ product.ssd }}</span>{% endif %}
+            {% if product.screen %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-display"></i> {{ product.screen }}</span>{% endif %}
+          </div>
           <div class="price-row">
             <span class="price">${{ product.price }}</span>
           </div>
@@ -160,6 +166,12 @@
           {% if product.category %}<div class="category-tag">{{ product.category }}</div>{% endif %}
           <h3>{{ product.name }}</h3>
           <p>{{ product.description }}</p>
+          <div class="spec-tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:11px;color:#555">
+            {% if product.cpu %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-microchip"></i> {{ product.cpu }}</span>{% endif %}
+            {% if product.ram %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-memory"></i> {{ product.ram }}</span>{% endif %}
+            {% if product.ssd %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-hard-drive"></i> {{ product.ssd }}</span>{% endif %}
+            {% if product.screen %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-display"></i> {{ product.screen }}</span>{% endif %}
+          </div>
           <div class="price-row">
             <span class="price">${{ product.price }}</span>
           </div>
@@ -215,6 +227,12 @@
           {% if product.category %}<div class="category-tag">{{ product.category }}</div>{% endif %}
           <h3>{{ product.name }}</h3>
           <p>{{ product.description }}</p>
+          <div class="spec-tags" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;font-size:11px;color:#555">
+            {% if product.cpu %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-microchip"></i> {{ product.cpu }}</span>{% endif %}
+            {% if product.ram %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-memory"></i> {{ product.ram }}</span>{% endif %}
+            {% if product.ssd %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-hard-drive"></i> {{ product.ssd }}</span>{% endif %}
+            {% if product.screen %}<span style="background:#f0f4fa;padding:3px 8px;border-radius:6px"><i class="fa-solid fa-display"></i> {{ product.screen }}</span>{% endif %}
+          </div>
           <div class="price-row">
             <span class="price">${{ product.price }}</span>
           </div>
@@ -242,9 +260,9 @@
         <i class="fa-solid fa-shop"></i>
       </div>
       <div class="about-text">
-        <h2>About <span style="color:var(--primary)">TOS TechHub</span></h2>
+        <h2>About <span style="color:var(--primary)">Angkor PC Shop</span></h2>
         <p>
-          TOS TechHub Online Store is Cambodia's trusted destination for computers, laptops, monitors,
+          Angkor PC Shop is Cambodia's trusted destination for computers, laptops, monitors,
           and accessories. Based in Phnom Penh, we offer genuine products from top brands like
           Apple, ASUS, Dell, Razer, and more — with friendly support and nationwide delivery.
         </p>
@@ -316,7 +334,7 @@
         <div class="contact-card">
           <i class="fa-solid fa-envelope"></i>
           <h4>Email Us</h4>
-          <p>TechHub@gmail.com</p>
+          <p>Angkorshop@gmail.com</p>
         </div>
         <div class="contact-card">
           <i class="fa-solid fa-clock"></i>
@@ -343,7 +361,7 @@
   <footer>
     <div class="footer-grid">
       <div>
-        <h3>TOS TechHub Online Store</h3>
+        <h3>Angkor PC Shop</h3>
         <p>Your trusted computer & technology store in Cambodia. Quality products, fair prices, and great service.</p>
         <div class="footer-socials">
           <i class="fa-brands fa-facebook"></i>
@@ -383,7 +401,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      &copy; 2026 TOS TechHub Online Store. All rights reserved.
+      &copy; 2026 Angkor PC Shop. All rights reserved.
     </div>
   </footer>
 
@@ -497,7 +515,7 @@ function filterCategory(cat) {
     b.classList.toggle('cat-active', b.dataset.cat === cat);
   });
   document.querySelectorAll('#page-home .product-card').forEach(function(card) {
-    card.style.display = (!cat || card.dataset.category === cat) ? '' : 'none';
+    card.style.display = (!cat || card.dataset.category.indexOf(cat) !== -1) ? '' : 'none';
   });
 }
 
@@ -508,7 +526,7 @@ document.querySelectorAll('.shop-cat-btn').forEach(function(btn) {
     btn.classList.add('cat-active');
     var cat = btn.dataset.cat;
     document.querySelectorAll('#shop-product-grid .product-card').forEach(function(card) {
-      card.style.display = (!cat || card.dataset.category === cat) ? '' : 'none';
+      card.style.display = (!cat || card.dataset.category.indexOf(cat) !== -1) ? '' : 'none';
     });
   });
 });

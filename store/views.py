@@ -117,7 +117,7 @@ def checkout(request):
         except Product.DoesNotExist:
             pass
     if request.method == 'POST':
-        order = Order.objects.create(user=request.user, total_price=total)
+        order = Order.objects.create(user=request.user, total_price=total, status='completed')
         for item in items:
             OrderItem.objects.create(
                 order=order,
@@ -188,51 +188,132 @@ def chat_view(request):
         return redirect('admin_chat')
     if request.method == 'POST':
         message = request.POST.get('message', '').strip()
-        if message:
+        image = request.FILES.get('image')
+        audio = request.FILES.get('audio')
+        if message or image or audio:
             admin = User.objects.filter(is_superuser=True).first()
             ChatMessage.objects.create(
                 sender=request.user,
                 receiver=admin,
                 message=message,
+                image=image,
+                audio=audio,
                 is_staff_reply=False
             )
+        return redirect('chat')
     messages_list = ChatMessage.objects.filter(
         sender=request.user
     ) | ChatMessage.objects.filter(
         receiver=request.user
     )
     messages_list = messages_list.order_by('created_at')
-    return render(request, 'store/chat.html', {'chat_messages': messages_list})
+    visible_messages = []
+    for m in messages_list:
+        if m.sender == request.user and m.deleted_by_sender:
+            continue
+        if m.receiver == request.user and m.deleted_by_receiver:
+            continue
+        visible_messages.append(m)
+    return render(request, 'store/chat.html', {'chat_messages': visible_messages})
 
 @login_required
+@login_required
+def delete_message_view(request, message_id):
+    from .models import ChatMessage
+    from django.http import JsonResponse
+    if request.method != 'POST':
+        return JsonResponse({'ok': False, 'error': 'Invalid method'}, status=405)
+    try:
+        msg = ChatMessage.objects.get(pk=message_id)
+    except ChatMessage.DoesNotExist:
+        return JsonResponse({'ok': False, 'error': 'Not found'}, status=404)
+
+    if request.user != msg.sender and request.user != msg.receiver:
+        return JsonResponse({'ok': False, 'error': 'Forbidden'}, status=403)
+
+    delete_type = request.POST.get('delete_type', 'me')
+
+    if delete_type == 'everyone':
+        if request.user != msg.sender and not request.user.is_superuser and not request.user.is_staff:
+            return JsonResponse({'ok': False, 'error': 'Only the sender can delete for everyone'}, status=403)
+        msg.deleted_for_everyone = True
+        msg.message = ''
+        msg.image = None
+        msg.audio = None
+        msg.save()
+    else:
+        if request.user == msg.sender:
+            msg.deleted_by_sender = True
+        else:
+            msg.deleted_by_receiver = True
+        msg.save()
+
+    return JsonResponse({'ok': True})
+
+
+@login_required
+def admin_chat_search_users(request):
+    from django.contrib.auth.models import User
+    from django.http import JsonResponse
+    if not (request.user.is_staff or request.user.is_superuser):
+        return JsonResponse({'results': []})
+    q = request.GET.get('q', '').strip()
+    users = User.objects.filter(is_staff=False, is_superuser=False)
+    if q:
+        from django.db.models import Q
+        users = users.filter(Q(username__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q))
+    users = users.order_by('username')[:20]
+    results = [{
+        'id': u.id,
+        'name': u.get_full_name() or u.username,
+        'username': u.username,
+        'photo_url': u.userprofile.photo.url if hasattr(u, 'userprofile') and u.userprofile.photo else None,
+    } for u in users]
+    return JsonResponse({'results': results})
+
+
 def admin_chat_view(request):
     from .models import ChatMessage
     from django.contrib.auth.models import User
     if request.method == 'POST':
         message = request.POST.get('message', '').strip()
+        image = request.FILES.get('image')
+        audio = request.FILES.get('audio')
         user_id = request.POST.get('user_id')
-        if message and user_id:
+        if (message or image or audio) and user_id:
             receiver = User.objects.get(pk=user_id)
             ChatMessage.objects.create(
                 sender=request.user,
                 receiver=receiver,
                 message=message,
+                image=image,
+                audio=audio,
                 is_staff_reply=True
             )
     users_with_messages = User.objects.filter(
         sent_messages__isnull=False
     ).distinct()
+    if request.method == 'POST':
+        redirect_user_id = request.POST.get('user_id')
+        return redirect(f'/admin-chat/?user_id={redirect_user_id}')
     selected_user = None
     chat_messages = []
     user_id = request.GET.get('user_id') or request.POST.get('user_id')
     if user_id:
         selected_user = User.objects.get(pk=user_id)
-        chat_messages = ChatMessage.objects.filter(
+        chat_messages_qs = ChatMessage.objects.filter(
             sender=selected_user
         ) | ChatMessage.objects.filter(
             receiver=selected_user
         )
-        chat_messages = chat_messages.order_by('created_at')
+        chat_messages_qs = chat_messages_qs.order_by('created_at')
+        chat_messages = []
+        for m in chat_messages_qs:
+            if m.sender == request.user and m.deleted_by_sender:
+                continue
+            if m.receiver == request.user and m.deleted_by_receiver:
+                continue
+            chat_messages.append(m)
     return render(request, 'store/admin_chat.html', {
         'users_with_messages': users_with_messages,
         'selected_user': selected_user,

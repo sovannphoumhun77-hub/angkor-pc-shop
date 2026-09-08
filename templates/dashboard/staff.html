@@ -1,277 +1,121 @@
+{% extends 'dashboard/admin_base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Staff Dashboard</title>
-  <link rel="stylesheet" href="{% static 'store/style.css' %}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{background:#f4f6f9}
-    .dash-wrap{display:flex;min-height:100vh}
-    .sidebar{width:240px;background:#0f4c35;color:#fff;display:flex;flex-direction:column}
-    .sb-brand{padding:24px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
-    .sb-brand h2{font-size:20px;font-weight:700}
-    .sb-brand p{font-size:12px;color:#7ec8a0;margin-top:2px}
-    .sb-user{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px}
-    .avatar{width:38px;height:38px;border-radius:50%;background:#1d9e75;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-    .sb-user p{font-size:13px;font-weight:600}
-    .sb-user span{font-size:11px;color:#7ec8a0}
-    .sb-nav{padding:12px 0;flex:1}
-    .nav-label{font-size:10px;color:#7ec8a0;text-transform:uppercase;letter-spacing:1px;padding:8px 20px 4px}
-    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 20px;color:#c0d8cc;font-size:13px;text-decoration:none;transition:.2s;border-left:3px solid transparent}
-    .nav-item:hover,.nav-item.active{background:rgba(255,255,255,.07);color:#fff;border-left-color:#1d9e75}
-    .sb-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08)}
-    .logout{display:flex;align-items:center;gap:8px;color:#e55;font-size:13px;text-decoration:none}
-    .main{flex:1;padding:30px}
-    .page-hdr{margin-bottom:24px}
-    .page-hdr h1{font-size:22px;font-weight:700;color:#1a1f2e}
-    .page-hdr p{color:#6b7280;font-size:14px;margin-top:4px}
-    .badge{display:inline-block;background:#e8f5e9;color:#2e7d32;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600;margin-left:8px}
-    .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin-bottom:24px}
-    .stat-card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
-    .stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:12px}
-    .stat-card h3{font-size:24px;font-weight:700;color:#1a1f2e}
-    .stat-card p{font-size:12px;color:#6b7280;margin-top:2px}
-    .i-blue{background:#e8f0fb;color:#2a6bd1}
-    .i-green{background:#e8f5e9;color:#2e7d32}
-    .i-red{background:#fdecea;color:#c62828}
-    .card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-bottom:20px}
-    .card h4{font-size:15px;font-weight:600;color:#1a1f2e;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #f0f0f0}
-    .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
-    .action{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px;border-radius:10px;border:1.5px solid #e5e7eb;background:#fff;text-decoration:none;transition:.2s;color:#1a1f2e;font-size:13px;font-weight:500}
-    .action:hover{border-color:#1d9e75;background:#f0faf6}
-    .action i{font-size:22px;color:#1d9e75}
-  
-    .notif-bell{position:relative;display:inline-block;cursor:pointer;margin-left:16px}
-    .notif-bell i{font-size:20px;color:#fff}
-    .notif-badge{position:absolute;top:-8px;right:-8px;background:#e53935;color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;animation:pulse 1.5s infinite}
-    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
-    .notif-dropdown{display:none;position:absolute;right:-10px;top:35px;width:320px;background:#fff;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,0.15);z-index:999;overflow:hidden}
-    .notif-dropdown.show{display:block}
-    .notif-header{background:#0f4c35;color:#fff;padding:12px 16px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-    .notif-item{padding:12px 16px;border-bottom:1px solid #f5f5f5;font-size:12px;cursor:pointer}
-    .notif-item:hover{background:#f8f9fa}
-    .notif-item strong{color:#1a1f2e;font-size:13px;display:block;margin-bottom:2px}
-    .notif-item span{color:#888}
-    .notif-empty{padding:20px;text-align:center;color:#888;font-size:13px}
 
-  
-    .toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:10px}
-    .toast{background:#fff;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.15);padding:16px;width:320px;display:flex;align-items:flex-start;gap:12px;animation:slideIn 0.4s ease;border-left:4px solid #1d9e75}
-    .toast.hide{animation:slideOut 0.4s ease forwards}
-    @keyframes slideIn{from{transform:translateX(350px);opacity:0}to{transform:translateX(0);opacity:1}}
-    @keyframes slideOut{from{transform:translateX(0);opacity:1}to{transform:translateX(350px);opacity:0}}
-    .toast-icon{width:40px;height:40px;border-radius:10px;background:#e8f5e9;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-    .toast-icon i{color:#1d9e75;font-size:18px}
-    .toast-body{flex:1}
-    .toast-title{font-size:14px;font-weight:700;color:#1a1f2e;margin-bottom:2px}
-    .toast-msg{font-size:12px;color:#666}
-    .toast-time{font-size:11px;color:#aaa;margin-top:4px}
-    .toast-close{background:none;border:none;color:#aaa;cursor:pointer;font-size:18px;padding:0;line-height:1}
-    .toast-close:hover{color:#333}
-    .toast-progress{height:3px;background:#1d9e75;border-radius:2px;margin-top:10px;animation:progress 5s linear forwards}
-    @keyframes progress{from{width:100%}to{width:0%}}
+{% block title %}Staff Dashboard{% endblock %}
 
-  </style>
-</head>
-<body>
-<div class="dash-wrap">
-  <aside class="sidebar">
-    <div class="sb-brand"><h2>TOS Staff</h2><p>Staff Management Panel</p></div>
-    <div class="sb-user">
-      <div class="avatar">{{ user.username|first|upper }}</div>
-      <div><p>{{ user.username }}</p><span>Staff Member</span></div>
-    </div>
-    <nav class="sb-nav">
-      <div class="nav-label">Management</div>
-      <a href="#" class="nav-item active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
-      <a href="/admin/store/product/" class="nav-item"><i class="fa-solid fa-box"></i> Products</a>
-      <a href="#" class="nav-item"><i class="fa-solid fa-clipboard-list"></i> Orders</a>
-      <a href="/admin/auth/user/" class="nav-item"><i class="fa-solid fa-users"></i> Customers</a>
-      <div class="nav-label">Site</div>
-      <a href="/admin-chat/" class="nav-item"><i class="fa-solid fa-comments"></i> Customer Chat</a>
-      <a href="{% url 'home' %}" class="nav-item"><i class="fa-solid fa-store"></i> View Shop</a>
-    </nav>
-    
-      <div class="notif-bell" onclick="toggleNotif()">
-        <i class="fa-solid fa-bell"></i>
-        {% if pending_orders > 0 %}
-        <div class="notif-badge" id="notif-count">{{ pending_orders }}</div>
-        {% endif %}
-        <div class="notif-dropdown" id="notif-dropdown">
-          <div class="notif-header">
-            <span><i class="fa-solid fa-bell"></i> New Orders</span>
-            <span style="background:#e53935;padding:2px 8px;border-radius:10px">{{ pending_orders }} Pending</span>
-          </div>
-          {% for order in orders %}
-          {% if order.status == 'pending' %}
-          <div class="notif-item">
-            <strong><i class="fa-solid fa-bag-shopping" style="color:#1d9e75"></i> Order #{{ order.id }} — ${{ order.total_price }}</strong>
-            <span>{{ order.user.username }} · {{ order.created_at|date:"d M Y H:i" }}</span>
-            <div style="margin-top:4px">
-              {% for item in order.items.all %}
-              <span style="background:#e8f5e9;color:#1d9e75;padding:2px 6px;border-radius:4px;font-size:11px;margin-right:4px">{{ item.quantity }}x {{ item.product.name }}</span>
-              {% endfor %}
-            </div>
-          </div>
-          {% endif %}
-          {% empty %}
-          <div class="notif-empty">No pending orders</div>
-          {% endfor %}
+{% block content %}
+<div class="row g-6 mb-6">
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <span class="avatar-initial rounded-3 bg-label-primary p-2"><i class="icon-base bx bx-cube icon-lg"></i></span>
         </div>
-      </div>
-
-    <div class="sb-footer"><a href="{% url 'logout' %}" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></div>
-  </aside>
-  <main class="main">
-    <div class="page-hdr">
-      <h1>Staff Dashboard <span class="badge">Staff</span></h1>
-      <p>Manage products, orders and customers</p>
-    </div>
-    <div class="stat-grid">
-      <div class="stat-card"><div class="stat-icon i-blue"><i class="fa-solid fa-box"></i></div><h3>{{ total_products }}</h3><p>Total Products</p></div>
-      <div class="stat-card"><div class="stat-icon i-green"><i class="fa-solid fa-users"></i></div><h3>{{ total_users }}</h3><p>Total Users</p></div>
-      <div class="stat-card"><div class="stat-icon i-red"><i class="fa-solid fa-triangle-exclamation"></i></div><h3>{{ low_stock }}</h3><p>Out of Stock</p></div>
-    </div>
-    <div class="card">
-      <h4><i class="fa-solid fa-bolt"></i> Quick Actions</h4>
-      <div class="actions">
-        <a href="/admin/store/product/add/" class="action"><i class="fa-solid fa-plus"></i> Add Product</a>
-        <a href="/admin/store/product/" class="action"><i class="fa-solid fa-box"></i> Products</a>
-        <a href="/admin/auth/user/" class="action"><i class="fa-solid fa-users"></i> Users</a>
-        <a href="{% url 'home' %}" class="action"><i class="fa-solid fa-store"></i> View Shop</a>
+        <p class="mb-1 text-body-secondary">Total Products</p>
+        <h4 class="mb-0">{{ total_products }}</h4>
       </div>
     </div>
-  
-    <!-- ORDERS SECTION -->
-    <div class="card" style="margin-top:20px">
-      <h4><i class="fa-solid fa-bag-shopping"></i> Customer Orders
-        {% if pending_orders > 0 %}
-        <span style="background:#e53935;color:#fff;border-radius:20px;padding:2px 10px;font-size:12px;margin-left:8px">{{ pending_orders }} Pending</span>
-        {% endif %}
-      </h4>
-      {% if orders %}
-      <table style="width:100%;border-collapse:collapse;font-size:13px">
-        <thead>
-          <tr style="background:#f8f9fa">
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Order ID</th>
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Customer</th>
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Items</th>
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Total</th>
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Date</th>
-            <th style="padding:10px;text-align:left;border-bottom:1px solid #e0e0e0">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% for order in orders %}
-          <tr style="border-bottom:1px solid #f5f5f5">
-            <td style="padding:10px;font-weight:700;color:#1d9e75">#{{ order.id }}</td>
-            <td style="padding:10px">{{ order.user.username }}</td>
-            <td style="padding:10px">
-              {% for item in order.items.all %}
-                <div style="font-size:12px">{{ item.quantity }}x {{ item.product.name }}</div>
-              {% endfor %}
-            </td>
-            <td style="padding:10px;font-weight:700;color:#2e7d32">${{ order.total_price }}</td>
-            <td style="padding:10px;color:#888;font-size:12px">{{ order.created_at|date:"d M Y H:i" }}</td>
-            <td style="padding:10px">
-              <span style="background:{% if order.status == 'pending' %}#fff3cd;color:#856404{% elif order.status == 'completed' %}#d4edda;color:#155724{% elif order.status == 'cancelled' %}#fdecea;color:#c62828{% else %}#e8f0fb;color:#2a6bd1{% endif %};padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600">
-                {{ order.status|capfirst }}
-              </span>
-            </td>
-          </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-      {% else %}
-      <p style="color:#9ca3af;font-size:13px;text-align:center;padding:20px">No orders yet</p>
-      {% endif %}
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <span class="avatar-initial rounded-3 bg-label-success p-2"><i class="icon-base bx bx-group icon-lg"></i></span>
+        </div>
+        <p class="mb-1 text-body-secondary">Total Users</p>
+        <h4 class="mb-0">{{ total_users }}</h4>
+      </div>
     </div>
-
-</main>
+  </div>
+  <div class="col-sm-6 col-lg-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="d-flex align-items-center mb-3">
+          <span class="avatar-initial rounded-3 bg-label-danger p-2"><i class="icon-base bx bx-error icon-lg"></i></span>
+        </div>
+        <p class="mb-1 text-body-secondary">Out of Stock</p>
+        <h4 class="mb-0">{{ low_stock }}</h4>
+      </div>
+    </div>
+  </div>
 </div>
 
-<script>
-function toggleNotif() {
-  var dd = document.getElementById('notif-dropdown');
-  dd.classList.toggle('show');
-}
-document.addEventListener('click', function(e) {
-  if (!e.target.closest('.notif-bell')) {
-    var dd = document.getElementById('notif-dropdown');
-    if (dd) dd.classList.remove('show');
-  }
-});
-setInterval(function() {
-  fetch(window.location.href)
-    .then(function(r) { return r.text(); })
-    .then(function(html) {
-      var parser = new DOMParser();
-      var doc = parser.parseFromString(html, 'text/html');
-      var newCount = doc.getElementById('notif-count');
-      var oldCount = document.getElementById('notif-count');
-      if (newCount && oldCount) {
-        oldCount.textContent = newCount.textContent;
-      }
-    });
-}, 30000);
-</script>
-
-
-<div class="toast-container" id="toast-container"></div>
-
-<script>
-var lastOrderCount = {{ pending_orders }};
-
-function showToast(title, msg) {
-  var container = document.getElementById('toast-container');
-  var toast = document.createElement('div');
-  toast.className = 'toast';
-  toast.innerHTML = `
-    <div class="toast-icon"><i class="fa-solid fa-bag-shopping"></i></div>
-    <div class="toast-body">
-      <div class="toast-title">${title}</div>
-      <div class="toast-msg">${msg}</div>
-      <div class="toast-time">Just now</div>
-      <div class="toast-progress"></div>
+<div class="card mb-6">
+  <div class="card-header">
+    <h5 class="card-title mb-0">Quick Actions</h5>
+  </div>
+  <div class="card-body">
+    <div class="row g-4">
+      <div class="col-sm-6 col-lg-3">
+        <a href="{% url 'add_product' %}" class="d-flex flex-column align-items-center justify-content-center gap-2 p-4 rounded border text-decoration-none text-body" style="transition:.2s">
+          <i class="icon-base bx bx-plus icon-lg text-primary"></i>
+          <span class="fw-medium">Add Product</span>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="/admin/store/product/" class="d-flex flex-column align-items-center justify-content-center gap-2 p-4 rounded border text-decoration-none text-body">
+          <i class="icon-base bx bx-cube icon-lg text-primary"></i>
+          <span class="fw-medium">Products</span>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="{% url 'admin_crm' %}" class="d-flex flex-column align-items-center justify-content-center gap-2 p-4 rounded border text-decoration-none text-body">
+          <i class="icon-base bx bx-group icon-lg text-primary"></i>
+          <span class="fw-medium">Customers</span>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="{% url 'home' %}" class="d-flex flex-column align-items-center justify-content-center gap-2 p-4 rounded border text-decoration-none text-body">
+          <i class="icon-base bx bx-store icon-lg text-primary"></i>
+          <span class="fw-medium">View Shop</span>
+        </a>
+      </div>
     </div>
-    <button class="toast-close" onclick="dismissToast(this)">&#x2715;</button>
-  `;
-  container.appendChild(toast);
-  setTimeout(function() { dismissToast(toast.querySelector('.toast-close')); }, 5000);
-}
+  </div>
+</div>
 
-function dismissToast(btn) {
-  var toast = btn.closest('.toast');
-  toast.classList.add('hide');
-  setTimeout(function() { toast.remove(); }, 400);
-}
-
-function checkNewOrders() {
-  fetch('/api/orders/')
-    .then(function(r) { return r.json(); })
-    .then(function(data) {
-      var newCount = data.pending_count;
-      if (newCount > lastOrderCount) {
-        var diff = newCount - lastOrderCount;
-        showToast('🛒 New Order!', diff + ' new order(s) waiting!');
-        var badge = document.getElementById('notif-count');
-        if (badge) badge.textContent = newCount;
-        lastOrderCount = newCount;
-      }
-    }).catch(function() {});
-}
-
-window.addEventListener('load', function() {
-  if (lastOrderCount > 0) {
-    showToast('🔔 ' + lastOrderCount + ' Pending Order(s)', 'Orders are waiting to be processed!');
-  }
-});
-
-setInterval(checkNewOrders, 30000);
-</script>
-
-</body>
-</html>
+<div class="card">
+  <div class="card-header d-flex align-items-center justify-content-between">
+    <h5 class="card-title mb-0">Customer Orders</h5>
+    {% if pending_orders > 0 %}
+    <span class="badge bg-label-warning">{{ pending_orders }} Pending</span>
+    {% endif %}
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>Items</th>
+          <th>Total</th>
+          <th>Date</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td class="fw-medium text-primary">#{{ order.id }}</td>
+          <td>{{ order.user.username }}</td>
+          <td>
+            {% for item in order.items.all %}
+            <div class="small">{{ item.quantity }}x {{ item.product.name }}</div>
+            {% endfor %}
+          </td>
+          <td class="fw-medium">${{ order.total_price }}</td>
+          <td class="text-body-secondary small">{{ order.created_at|date:"d M Y H:i" }}</td>
+          <td>
+            <span class="badge bg-label-{% if order.status == 'pending' %}warning{% elif order.status == 'completed' %}success{% elif order.status == 'cancelled' %}danger{% else %}info{% endif %}">
+              {{ order.status|capfirst }}
+            </span>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6" class="text-center text-body-secondary py-6">No orders yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock content %}

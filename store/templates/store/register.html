@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register - TOS TechHub Online Store</title>
+  <title>Register - Angkor PC Shop</title>
   <link rel="stylesheet" href="{% static 'store/style.css' %}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
@@ -12,7 +12,7 @@
   <div class="auth-wrap">
     <div class="auth-left">
       <div class="auth-brand">
-        <h1>TOS TechHub Online Store</h1>
+        <h1>Angkor PC Shop</h1>
         <p>COMPUTER & TECHNOLOGY STORE</p>
         <div class="auth-tagline">Cambodia's trusted tech supplier</div>
       </div>
@@ -26,7 +26,7 @@
       <div class="auth-card">
         <div class="auth-card-icon"><i class="fa-solid fa-user-plus"></i></div>
         <h2>Create Account</h2>
-        <p class="auth-subtitle">Join TOS TechHub Online Store today</p>
+        <p class="auth-subtitle">Join Angkor PC Shop today</p>
         {% if messages %}
           {% for msg in messages %}
             <div class="auth-error"><i class="fa-solid fa-circle-exclamation"></i> {{ msg }}</div>
@@ -44,8 +44,8 @@
           <div class="auth-field">
             <label>Username</label>
             <div class="auth-input-wrap">
-              <i class="fa-solid fa-phone"></i>
-              <input type="text" name="phone" placeholder="Enter your username" required>
+              <i class="fa-solid fa-at"></i>
+              <input type="text" name="username" placeholder="Choose a username" required>
             </div>
           </div>
           <div class="auth-field">

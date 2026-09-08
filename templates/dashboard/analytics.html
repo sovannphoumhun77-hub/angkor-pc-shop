@@ -1,0 +1,239 @@
+{% extends 'dashboard/admin_base.html' %}
+{% load static %}
+
+{% block title %}Analytics{% endblock %}
+
+{% block content %}
+<h4 class="fw-bold mb-6">Transactions &amp; Cash Flow</h4>
+
+<div class="row g-6 mb-6">
+  <div class="col-lg-7">
+    <div class="card h-100">
+      <div class="card-header">
+        <h5 class="card-title mb-0">Cash Flow Trend (Last 14 Days)</h5>
+      </div>
+      <div class="card-body">
+        <div id="cashFlowTrendChart"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-5">
+    <div class="card h-100">
+      <div class="card-header">
+        <h5 class="card-title mb-0">Daily Income vs Expense</h5>
+      </div>
+      <div class="card-body">
+        <div id="incomeExpenseBarChart"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-6">
+  <div class="col-md-4 mb-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="text-body-secondary">Total Income</span>
+        <h3 class="mb-0 text-success">${{ total_income }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="text-body-secondary">Total Expense</span>
+        <h3 class="mb-0 text-danger">${{ total_expense }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4 mb-4">
+    <div class="card h-100">
+      <div class="card-body">
+        <span class="text-body-secondary">Avg. Order Value</span>
+        <h3 class="mb-0">${{ avg_order_value }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mb-6">
+  <div class="card-header">
+    <h5 class="card-title mb-0">Transaction Ledger</h5>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Description</th>
+          <th>Type</th>
+          <th class="text-end">Amount</th>
+          <th class="text-end">Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in ledger %}
+        <tr>
+          <td>{{ row.date|date:"d M Y, H:i" }}</td>
+          <td>{{ row.description }}</td>
+          <td>
+            {% if row.type == 'income' %}
+            <span class="badge bg-label-success">Income</span>
+            {% else %}
+            <span class="badge bg-label-danger">Expense</span>
+            {% endif %}
+          </td>
+          <td class="text-end {% if row.type == 'income' %}text-success{% else %}text-danger{% endif %}">
+            {% if row.type == 'income' %}+{% else %}-{% endif %}${{ row.amount }}
+          </td>
+          <td class="text-end fw-medium">${{ row.balance|floatformat:2 }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center text-body-secondary py-6">No transactions yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h5 class="card-title mb-0">Products</h5>
+    <small class="text-body-secondary">Click Edit to fix a mistake</small>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-hover" id="products-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>RAM</th>
+          <th>CPU</th>
+          <th>SSD</th>
+          <th>Screen</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in products %}
+        <tr data-pk="{{ p.id }}">
+          <td class="field-name">{{ p.name }}</td>
+          <td class="field-price">{{ p.price }}</td>
+          <td class="field-stock_quantity">{{ p.stock_quantity }}</td>
+          <td class="field-ram">{{ p.ram }}</td>
+          <td class="field-cpu">{{ p.cpu }}</td>
+          <td class="field-ssd">{{ p.ssd }}</td>
+          <td class="field-screen">{{ p.screen }}</td>
+          <td>
+            <button type="button" class="btn btn-sm btn-outline-primary edit-btn">Edit</button>
+            <button type="button" class="btn btn-sm btn-primary save-btn d-none">Save</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary cancel-btn d-none">Cancel</button>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-center text-body-secondary py-6">No products yet</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock content %}
+
+{% block extra_js %}
+<script src="{% static 'store/admin/vendor/libs/apex-charts/apexcharts.js' %}"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var trendLabels = {{ trend_labels|safe }};
+  var trendIncome = {{ trend_income|safe }};
+  var trendExpense = {{ trend_expense|safe }};
+  var trendBalance = {{ trend_balance|safe }};
+
+  if (document.querySelector('#cashFlowTrendChart')) {
+    new ApexCharts(document.querySelector('#cashFlowTrendChart'), {
+      chart: { type: 'line', height: 320, toolbar: { show: false } },
+      series: [{ name: 'Running Balance', data: trendBalance }],
+      xaxis: { categories: trendLabels },
+      colors: ['#696cff'],
+      stroke: { curve: 'smooth', width: 3 },
+      markers: { size: 4 },
+      dataLabels: { enabled: false }
+    }).render();
+  }
+
+  if (document.querySelector('#incomeExpenseBarChart')) {
+    new ApexCharts(document.querySelector('#incomeExpenseBarChart'), {
+      chart: { type: 'bar', height: 320, toolbar: { show: false }, stacked: false },
+      series: [
+        { name: 'Income', data: trendIncome },
+        { name: 'Expense', data: trendExpense }
+      ],
+      xaxis: { categories: trendLabels },
+      colors: ['#71dd37', '#ff3e1d'],
+      plotOptions: { bar: { columnWidth: '55%', borderRadius: 4 } },
+      dataLabels: { enabled: false },
+      legend: { position: 'top' }
+    }).render();
+  }
+});
+</script>
+<script>
+function getCookie(name) {
+  var value = '; ' + document.cookie;
+  var parts = value.split('; ' + name + '=');
+  if (parts.length === 2) return parts.pop().split(';').shift();
+}
+
+document.querySelectorAll('#products-table .edit-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var row = btn.closest('tr');
+    row.querySelectorAll('td[class^="field-"]').forEach(function(cell) {
+      var value = cell.textContent.trim();
+      cell.dataset.original = value;
+      cell.innerHTML = '<input type="text" class="form-control form-control-sm" value="' + value.replace(/"/g, '&quot;') + '">';
+    });
+    row.querySelector('.edit-btn').classList.add('d-none');
+    row.querySelector('.save-btn').classList.remove('d-none');
+    row.querySelector('.cancel-btn').classList.remove('d-none');
+  });
+});
+
+document.querySelectorAll('#products-table .cancel-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var row = btn.closest('tr');
+    row.querySelectorAll('td[class^="field-"]').forEach(function(cell) {
+      cell.textContent = cell.dataset.original;
+    });
+    row.querySelector('.edit-btn').classList.remove('d-none');
+    row.querySelector('.save-btn').classList.add('d-none');
+    row.querySelector('.cancel-btn').classList.add('d-none');
+  });
+});
+
+document.querySelectorAll('#products-table .save-btn').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    var row = btn.closest('tr');
+    var pk = row.dataset.pk;
+    var formData = new FormData();
+    row.querySelectorAll('td[class^="field-"]').forEach(function(cell) {
+      var fieldName = cell.className.replace('field-', '');
+      var input = cell.querySelector('input');
+      formData.append(fieldName, input.value);
+    });
+    fetch('/accounts/admin-panel/product/' + pk + '/edit/', {
+      method: 'POST',
+      headers: { 'X-CSRFToken': getCookie('csrftoken') },
+      body: formData
+    }).then(function(r) { return r.json(); }).then(function(data) {
+      if (data.ok) {
+        window.location.reload();
+      } else {
+        alert('Could not save: ' + (data.error || 'unknown error'));
+      }
+    }).catch(function() {
+      alert('Network error while saving.');
+    });
+  });
+});
+</script>
+{% endblock %}

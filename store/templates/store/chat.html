@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chat Support – TOS TechHub</title>
+  <title>Chat Support – Angkor PC Shop</title>
   <link rel="stylesheet" href="{% static 'store/style.css' %}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
@@ -23,18 +23,38 @@
     .msg-bubble{max-width:70%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.5}
     .msg.sent .msg-bubble{background:#2a6bd1;color:#fff;border-radius:16px 16px 4px 16px}
     .msg.received .msg-bubble{background:#f0f0f0;color:#1a1a2e;border-radius:16px 16px 16px 4px}
+    .msg-bubble img{max-width:220px;border-radius:10px;display:block;margin-top:4px;cursor:pointer}
+    .msg-bubble audio{margin-top:4px;max-width:220px}
     .msg-time{font-size:10px;color:#aaa;margin-top:4px;text-align:right}
     .msg.received .msg-time{text-align:left}
     .msg-sender{font-size:11px;font-weight:700;margin-bottom:3px;color:#2a6bd1}
     .chat-footer{background:#fff;padding:16px;border:1px solid #e0e0e0;border-top:none;border-radius:0 0 12px 12px}
-    .chat-input-wrap{display:flex;gap:10px}
+    .chat-input-wrap{display:flex;gap:8px;align-items:center}
     .chat-input{flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:24px;font-size:13px;outline:none}
     .chat-input:focus{border-color:#2a6bd1}
-    .send-btn{background:#2a6bd1;color:#fff;border:none;border-radius:24px;padding:10px 20px;cursor:pointer;font-size:13px;font-weight:600}
+    .icon-btn{background:#f0f0f0;color:#555;border:none;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:14px;flex-shrink:0}
+    .icon-btn:hover{background:#e0e0e0}
+    .icon-btn.recording{background:#ef4444;color:#fff;animation:pulse 1s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+    .send-btn{background:#2a6bd1;color:#fff;border:none;border-radius:24px;padding:10px 20px;cursor:pointer;font-size:13px;font-weight:600;flex-shrink:0}
     .send-btn:hover{background:#1a4fa0}
     .empty-chat{text-align:center;padding:60px 20px;color:#888}
     .empty-chat i{font-size:48px;color:#ddd;margin-bottom:12px;display:block}
     .back-link{display:inline-block;margin-bottom:16px;color:#2a6bd1;font-size:14px;text-decoration:none}
+    .preview-bar{display:none;align-items:center;gap:8px;padding:8px 14px;background:#f0f6ff;border-radius:10px;margin-bottom:8px;font-size:12px;color:#2a6bd1}
+    .preview-bar img{height:32px;border-radius:6px}
+    .preview-bar button{background:none;border:none;color:#888;cursor:pointer;font-size:14px;margin-left:auto}
+    .msg-row{position:relative}
+    .msg-menu-btn{background:none;border:none;color:#bbb;cursor:pointer;font-size:12px;padding:4px 6px;opacity:0;transition:.15s}
+    .msg-row:hover .msg-menu-btn{opacity:1}
+    .msg-menu{display:none;position:absolute;top:24px;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.12);z-index:10;overflow:hidden;min-width:160px}
+    .msg.sent .msg-menu{right:0}
+    .msg.received .msg-menu{left:0}
+    .msg-menu.show{display:block}
+    .msg-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:10px 14px;font-size:12px;cursor:pointer;color:#333}
+    .msg-menu button:hover{background:#f5f5f5}
+    .msg-menu button.danger{color:#ef4444}
+    .msg-deleted{color:#999;font-style:italic;font-size:12px}
   </style>
 </head>
 <body>
@@ -42,7 +62,7 @@
     <div class="contact"><span><i class="fa-solid fa-phone"></i> 093 485 803</span></div>
   </div>
   <header>
-    <div class="logo" onclick="window.location.href='/'" style="cursor:pointer"><h2>TOS</h2><p>TechHub Online Store</p></div>
+    <div class="logo" onclick="window.location.href='/'" style="cursor:pointer"><h2>APS</h2><p>Angkor PC Shop</p></div>
     <div style="flex:1"></div>
     <a href="/accounts/dashboard/" style="text-decoration:none;color:#fff;font-size:14px"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
   </header>
@@ -52,7 +72,7 @@
     <div class="chat-header">
       <i class="fa-solid fa-headset"></i>
       <div>
-        <h3>TOS TechHub Support</h3>
+        <h3>Angkor PC Shop Support</h3>
         <p><span class="online-dot"></span>Online — We reply within minutes</p>
       </div>
     </div>
@@ -64,23 +84,50 @@
       </div>
       {% else %}
       {% for msg in chat_messages %}
-      <div class="msg {% if msg.sender == request.user %}sent{% else %}received{% endif %}">
-        <div>
+      <div class="msg msg-row {% if msg.sender == request.user %}sent{% else %}received{% endif %}" data-msg-id="{{ msg.id }}">
+        <div style="position:relative">
           {% if msg.sender != request.user %}
           <div class="msg-sender">{{ msg.sender.get_full_name|default:msg.sender.username }}</div>
           {% endif %}
-          <div class="msg-bubble">{{ msg.message }}</div>
-          <div class="msg-time">{{ msg.created_at|date:"d M H:i" }}</div>
+          {% if msg.deleted_for_everyone %}
+          <div class="msg-bubble msg-deleted">This message was deleted</div>
+          {% else %}
+          <div class="msg-bubble"{% if msg.image and not msg.message and not msg.audio %} style="background:transparent;padding:0"{% endif %}>
+            {% if msg.message %}{{ msg.message }}{% endif %}
+            {% if msg.image %}<img src="{{ msg.image.url }}" onclick="window.open(this.src)">{% endif %}
+            {% if msg.audio %}<audio controls src="{{ msg.audio.url }}"></audio>{% endif %}
+          </div>
+          {% endif %}
+          <div class="msg-time">
+            {{ msg.created_at|date:"d M H:i" }}
+            {% if not msg.deleted_for_everyone %}
+            <button class="msg-menu-btn" onclick="toggleMenu({{ msg.id }})"><i class="fa-solid fa-ellipsis"></i></button>
+            <div class="msg-menu" id="menu-{{ msg.id }}">
+              <button onclick="deleteMsg({{ msg.id }}, 'me')">Delete for me</button>
+              {% if msg.sender == request.user %}
+              <button class="danger" onclick="deleteMsg({{ msg.id }}, 'everyone')">Delete for everyone</button>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
         </div>
       </div>
       {% endfor %}
       {% endif %}
     </div>
     <div class="chat-footer">
-      <form method="post" class="chat-input-wrap">
+      <div class="preview-bar" id="preview-bar">
+        <span id="preview-label"></span>
+        <button type="button" onclick="clearAttachment()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form method="post" enctype="multipart/form-data" class="chat-input-wrap" id="chat-form">
         {% csrf_token %}
-        <input type="text" name="message" class="chat-input" placeholder="Type your message..." autocomplete="off" required>
-        <button type="submit" class="send-btn"><i class="fa-solid fa-paper-plane"></i> Send</button>
+        <button type="button" class="icon-btn" id="attach-btn" title="Attach photo"><i class="fa-solid fa-image"></i></button>
+        <input type="file" id="image-input" name="image" accept="image/*" style="display:none">
+        <button type="button" class="icon-btn" id="mic-btn" title="Record voice message"><i class="fa-solid fa-microphone"></i></button>
+        <input type="file" id="audio-input" name="audio" accept="audio/*" style="display:none">
+        <input type="text" name="message" id="message-input" class="chat-input" placeholder="Type your message..." autocomplete="off">
+        <button type="submit" class="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
       </form>
     </div>
   </div>
@@ -89,6 +136,110 @@
     var chatBody = document.getElementById('chat-body');
     chatBody.scrollTop = chatBody.scrollHeight;
   </script>
-<script>setInterval(function(){ window.location.reload(); }, 5000);</script>
+  <script>
+  var chatIsTyping = false;
+  document.addEventListener('DOMContentLoaded', function() {
+    var input = document.getElementById('message-input');
+    var form = document.getElementById('chat-form');
+    var attachBtn = document.getElementById('attach-btn');
+    var imageInput = document.getElementById('image-input');
+    var micBtn = document.getElementById('mic-btn');
+    var audioInput = document.getElementById('audio-input');
+    var previewBar = document.getElementById('preview-bar');
+    var previewLabel = document.getElementById('preview-label');
+    var mediaRecorder, audioChunks = [], recording = false;
+
+    if (input) {
+      input.addEventListener('input', function() { chatIsTyping = input.value.length > 0; });
+    }
+
+    attachBtn.addEventListener('click', function() { imageInput.click(); });
+    imageInput.addEventListener('change', function() {
+      if (imageInput.files.length) {
+        previewBar.style.display = 'flex';
+        previewLabel.textContent = 'Photo attached: ' + imageInput.files[0].name;
+      }
+    });
+
+    window.clearAttachment = function() {
+      imageInput.value = '';
+      audioInput.value = '';
+      previewBar.style.display = 'none';
+    };
+
+    micBtn.addEventListener('click', async function() {
+      if (!recording) {
+        try {
+          var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = function(e) { audioChunks.push(e.data); };
+          mediaRecorder.onstop = function() {
+            var blob = new Blob(audioChunks, { type: 'audio/webm' });
+            var file = new File([blob], 'voice-message.webm', { type: 'audio/webm' });
+            var dt = new DataTransfer();
+            dt.items.add(file);
+            audioInput.files = dt.files;
+            previewBar.style.display = 'flex';
+            previewLabel.textContent = 'Voice message recorded (' + Math.round(blob.size/1024) + ' KB)';
+            stream.getTracks().forEach(function(t) { t.stop(); });
+          };
+          mediaRecorder.start();
+          recording = true;
+          micBtn.classList.add('recording');
+        } catch (err) {
+          alert('Microphone access denied or unavailable.');
+        }
+      } else {
+        mediaRecorder.stop();
+        recording = false;
+        micBtn.classList.remove('recording');
+      }
+    });
+
+    if (form) {
+      form.addEventListener('submit', function(e) {
+        if (!input.value.trim() && !imageInput.files.length && !audioInput.files.length) {
+          e.preventDefault();
+          return;
+        }
+        var btn = form.querySelector('.send-btn');
+        if (btn) { btn.disabled = true; btn.style.opacity = '0.5'; }
+      });
+    }
+  });
+  function toggleMenu(id) {
+    document.querySelectorAll('.msg-menu.show').forEach(function(m) {
+      if (m.id !== 'menu-' + id) m.classList.remove('show');
+    });
+    var menu = document.getElementById('menu-' + id);
+    menu.classList.toggle('show');
+  }
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.msg-menu-btn') && !e.target.closest('.msg-menu')) {
+      document.querySelectorAll('.msg-menu.show').forEach(function(m) { m.classList.remove('show'); });
+    }
+  });
+  function getCookie(name) {
+    var value = '; ' + document.cookie;
+    var parts = value.split('; ' + name + '=');
+    if (parts.length === 2) return parts.pop().split(';').shift();
+  }
+  function deleteMsg(id, type) {
+    var label = type === 'everyone' ? 'Delete this message for everyone?' : 'Delete this message for you?';
+    if (!confirm(label)) return;
+    var formData = new FormData();
+    formData.append('delete_type', type);
+    fetch('/chat/delete/' + id + '/', {
+      method: 'POST',
+      headers: { 'X-CSRFToken': getCookie('csrftoken') },
+      body: formData
+    }).then(function(r) { return r.json(); }).then(function(data) {
+      if (data.ok) { window.location.reload(); }
+      else { alert('Could not delete: ' + (data.error || 'unknown error')); }
+    }).catch(function() { alert('Network error while deleting.'); });
+  }
+  setInterval(function(){ if (!chatIsTyping) { window.location.reload(); } }, 5000);
+  </script>
 </body>
 </html>

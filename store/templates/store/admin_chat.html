@@ -3,19 +3,19 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Customer Chat – TOS Admin</title>
+  <title>Customer Chat – APS Admin</title>
   <link rel="stylesheet" href="{% static 'store/style.css' %}">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{background:#f4f6f9;font-family:'Segoe UI',sans-serif}
     .wrap{display:grid;grid-template-columns:280px 1fr;height:100vh}
-    .sidebar{background:#1a0a2e;color:#fff;display:flex;flex-direction:column}
+    .sidebar{background:#1a2a4a;color:#fff;display:flex;flex-direction:column}
     .sb-header{padding:20px;border-bottom:1px solid rgba(255,255,255,.1);font-size:16px;font-weight:700}
     .user-list{flex:1;overflow-y:auto}
     .user-item{padding:14px 20px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:10px}
     .user-item:hover,.user-item.active{background:rgba(255,255,255,.08)}
-    .user-avatar{width:36px;height:36px;border-radius:50%;background:#7c3aed;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+    .user-avatar{width:36px;height:36px;border-radius:50%;background:#2a6bd1;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
     .user-name{font-size:13px;font-weight:600}
     .user-preview{font-size:11px;color:#aaa}
     .chat-area{display:flex;flex-direction:column}
@@ -24,18 +24,56 @@
     .msg{display:flex;margin-bottom:12px}
     .msg.sent{justify-content:flex-end}
     .msg.received{justify-content:flex-start}
-    .msg-bubble{max-width:70%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.5}
-    .msg.sent .msg-bubble{background:#7c3aed;color:#fff;border-radius:16px 16px 4px 16px}
+    .msg-bubble{display:inline-block;max-width:70%;padding:10px 14px;border-radius:16px;font-size:13px;line-height:1.4;word-break:break-word}
+    .msg.sent .msg-bubble{background:#2a6bd1;color:#fff;border-radius:16px 16px 4px 16px}
     .msg.received .msg-bubble{background:#fff;color:#1a1a2e;border-radius:16px 16px 16px 4px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+    .msg-bubble img{max-width:220px;border-radius:10px;display:block;margin-top:4px;cursor:pointer}
+    .msg-bubble audio{margin-top:4px;width:230px;height:38px;display:block}
+    .msg-bubble:has(audio){padding:8px;background:transparent !important;box-shadow:none !important}
     .msg-time{font-size:10px;color:#aaa;margin-top:4px}
     .msg.sent .msg-time{text-align:right}
     .chat-footer{background:#fff;padding:16px;border-top:1px solid #e0e0e0}
-    .chat-input-wrap{display:flex;gap:10px}
+    .chat-input-wrap{display:flex;gap:8px;align-items:center}
     .chat-input{flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:24px;font-size:13px;outline:none}
-    .chat-input:focus{border-color:#7c3aed}
-    .send-btn{background:#7c3aed;color:#fff;border:none;border-radius:24px;padding:10px 20px;cursor:pointer;font-size:13px;font-weight:600}
+    .chat-input:focus{border-color:#2a6bd1}
+    .icon-btn{background:#f3e8ff;color:#2a6bd1;border:none;border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:14px;flex-shrink:0}
+    .icon-btn:hover{background:#e9d5ff}
+    .icon-btn.recording{background:#ef4444;color:#fff;animation:pulse 1s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+    .send-btn{background:#2a6bd1;color:#fff;border:none;border-radius:24px;padding:10px 20px;cursor:pointer;font-size:13px;font-weight:600;flex-shrink:0}
     .no-chat{flex:1;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:14px;flex-direction:column;gap:10px}
-    .back-btn{display:inline-flex;align-items:center;gap:6px;color:#7c3aed;text-decoration:none;font-size:13px;padding:8px 16px;background:#f3e8ff;border-radius:8px;margin-right:12px}
+    .back-btn{display:inline-flex;align-items:center;gap:6px;color:#2a6bd1;text-decoration:none;font-size:13px;padding:8px 16px;background:#f3e8ff;border-radius:8px;margin-right:12px}
+    .preview-bar{display:none;align-items:center;gap:8px;padding:8px 14px;background:#f3e8ff;border-radius:10px;margin-bottom:8px;font-size:12px;color:#2a6bd1}
+    .preview-bar button{background:none;border:none;color:#888;cursor:pointer;font-size:14px;margin-left:auto}
+    .msg-menu-btn{background:none;border:none;color:#bbb;cursor:pointer;font-size:12px;padding:4px 6px;opacity:0;transition:.15s}
+    .msg-row:hover .msg-menu-btn{opacity:1}
+    .msg-menu{display:none;position:absolute;top:24px;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.12);z-index:10;overflow:hidden;min-width:160px}
+    .msg.sent .msg-menu{right:0}
+    .msg.received .msg-menu{left:0}
+    .msg-menu.show{display:block}
+    .msg-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:10px 14px;font-size:12px;cursor:pointer;color:#333}
+    .msg-menu button:hover{background:#f5f5f5}
+    .msg-menu button.danger{color:#ef4444}
+    .msg-deleted{color:#999;font-style:italic;font-size:12px}
+    .chat-user-search-box{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.1)}
+    .chat-user-search-box input#user-search-input{
+      width:100% !important;
+      height:36px !important;
+      max-height:36px !important;
+      padding:0 12px !important;
+      margin:0 !important;
+      border-radius:8px !important;
+      border:none !important;
+      font-size:13px !important;
+      outline:none !important;
+      box-sizing:border-box !important;
+      display:block !important;
+      line-height:36px !important;
+    }
+    .search-results{max-height:240px;overflow-y:auto;background:#1a2a4a}
+    .search-result-item{padding:10px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(255,255,255,.06);color:#fff}
+    .search-result-item:hover{background:rgba(255,255,255,.08)}
+    .search-result-item .user-avatar{background:#2a6bd1;width:32px;height:32px;font-size:13px}
   </style>
 </head>
 <body>
@@ -43,9 +81,13 @@
   <!-- LEFT: USER LIST -->
   <div class="sidebar">
     <div class="sb-header"><i class="fa-solid fa-comments"></i> Customer Chats</div>
-    <div class="user-list">
+    <div class="chat-user-search-box">
+      <input type="text" id="user-search-input" placeholder="Search any customer to chat...">
+    </div>
+    <div class="search-results" id="search-results" style="display:none"></div>
+    <div class="user-list" id="user-list">
       {% for u in users_with_messages %}
-      <a href="?user_id={{ u.id }}" style="text-decoration:none">
+      <a href="/admin-chat/?user_id={{ u.id }}" onclick="window.location.href='/admin-chat/?user_id={{ u.id }}'; return false;" style="text-decoration:none">
         <div class="user-item {% if selected_user.id == u.id %}active{% endif %}">
           {% if u.userprofile.photo %}
           <img src="{{ u.userprofile.photo.url }}" class="user-avatar" style="object-fit:cover">
@@ -86,10 +128,29 @@
     {% if selected_user %}
     <div class="chat-body" id="chat-body">
       {% for msg in chat_messages %}
-      <div class="msg {% if msg.is_staff_reply %}sent{% else %}received{% endif %}">
-        <div>
-          <div class="msg-bubble">{{ msg.message }}</div>
-          <div class="msg-time">{{ msg.created_at|date:"d M H:i" }} — {% if msg.is_staff_reply %}You{% else %}{{ msg.sender.username }}{% endif %}</div>
+      <div class="msg msg-row {% if msg.is_staff_reply %}sent{% else %}received{% endif %}" data-msg-id="{{ msg.id }}">
+        <div style="position:relative">
+          {% if msg.deleted_for_everyone %}
+          <div class="msg-bubble msg-deleted">This message was deleted</div>
+          {% else %}
+          <div class="msg-bubble"{% if msg.image and not msg.message and not msg.audio %} style="background:transparent;padding:0;box-shadow:none"{% endif %}>
+            {% if msg.message %}{{ msg.message }}{% endif %}
+            {% if msg.image %}<img src="{{ msg.image.url }}" onclick="window.open(this.src)">{% endif %}
+            {% if msg.audio %}<audio controls src="{{ msg.audio.url }}"></audio>{% endif %}
+          </div>
+          {% endif %}
+          <div class="msg-time">
+            {{ msg.created_at|date:"d M H:i" }} — {% if msg.is_staff_reply %}You{% else %}{{ msg.sender.username }}{% endif %}
+            {% if not msg.deleted_for_everyone %}
+            <button class="msg-menu-btn" onclick="toggleMenu({{ msg.id }})"><i class="fa-solid fa-ellipsis"></i></button>
+            <div class="msg-menu" id="menu-{{ msg.id }}">
+              <button onclick="deleteMsg({{ msg.id }}, 'me')">Delete for me</button>
+              {% if msg.sender == request.user %}
+              <button class="danger" onclick="deleteMsg({{ msg.id }}, 'everyone')">Delete for everyone</button>
+              {% endif %}
+            </div>
+            {% endif %}
+          </div>
         </div>
       </div>
       {% empty %}
@@ -97,11 +158,19 @@
       {% endfor %}
     </div>
     <div class="chat-footer">
-      <form method="post" class="chat-input-wrap">
+      <div class="preview-bar" id="preview-bar">
+        <span id="preview-label"></span>
+        <button type="button" onclick="clearAttachment()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form method="post" enctype="multipart/form-data" class="chat-input-wrap" id="chat-form">
         {% csrf_token %}
         <input type="hidden" name="user_id" value="{{ selected_user.id }}">
-        <input type="text" name="message" class="chat-input" placeholder="Reply to {{ selected_user.username }}..." autocomplete="off" required>
-        <button type="submit" class="send-btn"><i class="fa-solid fa-paper-plane"></i> Reply</button>
+        <button type="button" class="icon-btn" id="attach-btn" title="Attach photo"><i class="fa-solid fa-image"></i></button>
+        <input type="file" id="image-input" name="image" accept="image/*" style="display:none">
+        <button type="button" class="icon-btn" id="mic-btn" title="Record voice message"><i class="fa-solid fa-microphone"></i></button>
+        <input type="file" id="audio-input" name="audio" accept="audio/*" style="display:none">
+        <input type="text" name="message" id="message-input" class="chat-input" placeholder="Reply to {{ selected_user.username }}..." autocomplete="off">
+        <button type="submit" class="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
       </form>
     </div>
     {% else %}
@@ -116,6 +185,151 @@
   var chatBody = document.getElementById('chat-body');
   if (chatBody) chatBody.scrollTop = chatBody.scrollHeight;
 </script>
-<script>setInterval(function(){ window.location.reload(); }, 5000);</script>
+<script>
+var chatIsTyping = false;
+document.addEventListener('DOMContentLoaded', function() {
+  var input = document.getElementById('message-input');
+  var form = document.getElementById('chat-form');
+  var attachBtn = document.getElementById('attach-btn');
+  var imageInput = document.getElementById('image-input');
+  var micBtn = document.getElementById('mic-btn');
+  var audioInput = document.getElementById('audio-input');
+  var previewBar = document.getElementById('preview-bar');
+  var previewLabel = document.getElementById('preview-label');
+  var mediaRecorder, audioChunks = [], recording = false;
+
+  if (input) {
+    input.addEventListener('input', function() { chatIsTyping = input.value.length > 0; });
+  }
+
+  if (attachBtn) {
+    attachBtn.addEventListener('click', function() { imageInput.click(); });
+    imageInput.addEventListener('change', function() {
+      if (imageInput.files.length) {
+        previewBar.style.display = 'flex';
+        previewLabel.textContent = 'Photo attached: ' + imageInput.files[0].name;
+      }
+    });
+  }
+
+  window.clearAttachment = function() {
+    imageInput.value = '';
+    audioInput.value = '';
+    previewBar.style.display = 'none';
+  };
+
+  if (micBtn) {
+    micBtn.addEventListener('click', async function() {
+      if (!recording) {
+        try {
+          var stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          mediaRecorder = new MediaRecorder(stream);
+          audioChunks = [];
+          mediaRecorder.ondataavailable = function(e) { audioChunks.push(e.data); };
+          mediaRecorder.onstop = function() {
+            var blob = new Blob(audioChunks, { type: 'audio/webm' });
+            var file = new File([blob], 'voice-message.webm', { type: 'audio/webm' });
+            var dt = new DataTransfer();
+            dt.items.add(file);
+            audioInput.files = dt.files;
+            previewBar.style.display = 'flex';
+            previewLabel.textContent = 'Voice message recorded (' + Math.round(blob.size/1024) + ' KB)';
+            stream.getTracks().forEach(function(t) { t.stop(); });
+          };
+          mediaRecorder.start();
+          recording = true;
+          micBtn.classList.add('recording');
+        } catch (err) {
+          alert('Microphone access denied or unavailable.');
+        }
+      } else {
+        mediaRecorder.stop();
+        recording = false;
+        micBtn.classList.remove('recording');
+      }
+    });
+  }
+
+  if (form) {
+    form.addEventListener('submit', function(e) {
+      if (!input.value.trim() && !imageInput.files.length && !audioInput.files.length) {
+        e.preventDefault();
+        return;
+      }
+      var btn = form.querySelector('.send-btn');
+      if (btn) { btn.disabled = true; btn.style.opacity = '0.5'; }
+    });
+  }
+});
+function toggleMenu(id) {
+  document.querySelectorAll('.msg-menu.show').forEach(function(m) {
+    if (m.id !== 'menu-' + id) m.classList.remove('show');
+  });
+  var menu = document.getElementById('menu-' + id);
+  menu.classList.toggle('show');
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.msg-menu-btn') && !e.target.closest('.msg-menu')) {
+    document.querySelectorAll('.msg-menu.show').forEach(function(m) { m.classList.remove('show'); });
+  }
+});
+function getCookie(name) {
+  var value = '; ' + document.cookie;
+  var parts = value.split('; ' + name + '=');
+  if (parts.length === 2) return parts.pop().split(';').shift();
+}
+function deleteMsg(id, type) {
+  var label = type === 'everyone' ? 'Delete this message for everyone?' : 'Delete this message for you?';
+  if (!confirm(label)) return;
+  var formData = new FormData();
+  formData.append('delete_type', type);
+  fetch('/chat/delete/' + id + '/', {
+    method: 'POST',
+    headers: { 'X-CSRFToken': getCookie('csrftoken') },
+    body: formData
+  }).then(function(r) { return r.json(); }).then(function(data) {
+    if (data.ok) { window.location.reload(); }
+    else { alert('Could not delete: ' + (data.error || 'unknown error')); }
+  }).catch(function() { alert('Network error while deleting.'); });
+}
+var searchInput = document.getElementById('user-search-input');
+var searchResults = document.getElementById('search-results');
+var userList = document.getElementById('user-list');
+var searchTimer;
+if (searchInput) {
+  searchInput.addEventListener('input', function() {
+    var q = searchInput.value.trim();
+    clearTimeout(searchTimer);
+    if (!q) {
+      searchResults.style.display = 'none';
+      userList.style.display = '';
+      return;
+    }
+    searchTimer = setTimeout(function() {
+      fetch('/admin-chat/search-users/?q=' + encodeURIComponent(q))
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          userList.style.display = 'none';
+          searchResults.style.display = 'block';
+          searchResults.innerHTML = '';
+          if (!data.results.length) {
+            searchResults.innerHTML = '<div style="padding:14px 16px;color:#aaa;font-size:12px">No users found</div>';
+            return;
+          }
+          data.results.forEach(function(u) {
+            var div = document.createElement('div');
+            div.className = 'search-result-item';
+            div.innerHTML = '<span class="user-avatar">' + u.name.charAt(0).toUpperCase() + '</span><span class="user-name">' + u.name + '</span>';
+            div.addEventListener('click', function() {
+              window.location.href = '/admin-chat/?user_id=' + u.id;
+            });
+            searchResults.appendChild(div);
+          });
+        });
+    }, 250);
+  });
+}
+setInterval(function(){ if (!chatIsTyping && document.visibilityState === 'visible') { window.location.reload(); } }, 20000);
+</script>
 </body>
 </html>

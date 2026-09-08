@@ -1,0 +1,60 @@
+{% extends 'dashboard/admin_base.html' %}
+{% load static %}
+
+{% block title %}Invoices{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h4 class="fw-bold mb-0">Invoices</h4>
+  <a href="javascript:void(0);" class="btn btn-primary">
+    <i class="bx bx-plus me-1"></i> New Invoice
+  </a>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Invoice</th>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for invoice in invoices %}
+        <tr>
+          <td>#{{ invoice.number }}</td>
+          <td>{{ invoice.customer_name }}</td>
+          <td>{{ invoice.date }}</td>
+          <td>${{ invoice.amount }}</td>
+          <td>
+            {% if invoice.status == 'paid' %}
+              <span class="badge bg-label-success">Paid</span>
+            {% elif invoice.status == 'pending' %}
+              <span class="badge bg-label-warning">Pending</span>
+            {% else %}
+              <span class="badge bg-label-danger">Overdue</span>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            <a href="javascript:void(0);" class="btn btn-sm btn-icon"><i class="bx bx-show"></i></a>
+            <a href="javascript:void(0);" class="btn btn-sm btn-icon"><i class="bx bx-download"></i></a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted py-4">
+            No invoices yet — pass an <code>invoices</code> queryset from your view
+            (built off your Order model) to populate this table.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock content %}
