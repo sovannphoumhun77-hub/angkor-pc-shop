@@ -140,3 +140,18 @@ STORAGES = {
 LOGIN_URL = '/accounts/login/'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
+
+# --- Render/Neon/Cloudinary production config ---
+import dj_database_url
+from decouple import config
+
+SECRET_KEY = config('SECRET_KEY', default=SECRET_KEY)
+DEBUG = config('DEBUG', default=False, cast=bool)
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='').split(',')
+CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='').split(',')
+
+if 'whitenoise.middleware.WhiteNoiseMiddleware' not in MIDDLEWARE:
+    MIDDLEWARE.insert(1, 'whitenoise.middleware.WhiteNoiseMiddleware')
+
+if 'cloudinary_storage' not in INSTALLED_APPS:
+    INSTALLED_APPS += ['cloudinary_storage', 'cloudinary']
