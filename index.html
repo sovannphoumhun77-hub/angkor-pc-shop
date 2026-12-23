@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angkor PC Shop</title>
+  <link rel="stylesheet" href="./store/static/store/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="contact">
+      <span><i class="fa-solid fa-phone"></i>093 485 803</span>
+      <span><i class="fa-solid fa-phone"></i>096 795 6350</span>
+      <span><i class="fa-solid fa-envelope"></i>Angkorshop@gmail.com</span>
+    </div>
+    <div class="socials">
+      <i class="fa-brands fa-facebook"></i>
+      <i class="fa-brands fa-instagram"></i>
+      <i class="fa-brands fa-telegram"></i>
+      <i class="fa-brands fa-tiktok"></i>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo" onclick="showPage('home')" style="cursor:pointer">
+      <h2>APS</h2>
+      <p>Angkor PC Shop</p>
+    </div>
+
+    <form class="search-box" id="search-form" style="position:relative;flex:1;margin:0 20px">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" name="q" id="search-input" placeholder="Search for laptops, monitors, keyboards..." autocomplete="off">
+      <i class="fa-solid fa-microphone"></i>
+      <div id="search-suggestions"></div>
+    </form>
+
+    <div class="account" onclick="showDemoNotice('Static Frontend Demo — Full Django auth & admin dashboard source code available on GitHub!')" style="cursor:pointer">
+      <i class="fa-solid fa-user"></i>
+      <span><strong>Frontend Demo</strong><br>Account &amp; Orders</span>
+    </div>
+
+    <a href="javascript:void(0)" onclick="openCart()" style="text-decoration:none;display:flex;align-items:center;gap:6px;color:white;background:var(--primary);padding:8px 16px;border-radius:8px;font-weight:600;position:relative">
+      <i class="fa-solid fa-cart-shopping"></i> Cart
+      <span id="cart-badge" style="display:none;position:absolute;top:-6px;right:-6px;background:#e53935;color:white;border-radius:50%;width:20px;height:20px;font-size:11px;align-items:center;justify-content:center">0</span>
+    </a>
+  </header>
+
+  <!-- NAVIGATION (TABS) -->
+  <nav>
+    <button class="tab-btn active" data-page="home">Home</button>
+    <button class="tab-btn" data-page="shop">Shop</button>
+    <button class="tab-btn" data-page="offer">Special Offer</button>
+    <button class="tab-btn" data-page="about">About</button>
+    <button class="tab-btn" data-page="contact">Contact Us</button>
+  </nav>
+
+  <!-- ===================== HOME PAGE ===================== -->
+  <div class="page active" id="page-home">
+    <div class="main">
+      <aside>
+        <h4>Categories</h4>
+        <a href="javascript:void(0)" onclick="filterCategory('')"><button class="cat-btn cat-active" data-cat="">All Products <i class="fa-solid fa-grip"></i></button></a>
+        <a href="javascript:void(0)" onclick="filterCategory('Computer')"><button class="cat-btn" data-cat="Computer">Computer <i class="fa-solid fa-desktop"></i></button></a>
+        <a href="javascript:void(0)" onclick="filterCategory('Gaming')"><button class="cat-btn" data-cat="Gaming">Gaming <i class="fa-solid fa-gamepad"></i></button></a>
+        <a href="javascript:void(0)" onclick="filterCategory('Apple')"><button class="cat-btn" data-cat="Apple">Apple - Mac <i class="fa-brands fa-apple"></i></button></a>
+        <a href="javascript:void(0)" onclick="filterCategory('Monitor')"><button class="cat-btn" data-cat="Monitor">Monitor &amp; Displays <i class="fa-solid fa-tv"></i></button></a>
+        <a href="javascript:void(0)" onclick="filterCategory('Keyboard')"><button class="cat-btn" data-cat="Keyboard">Keyboard <i class="fa-solid fa-keyboard"></i></button></a>
+        <a href="javascript:void(0)" onclick="filterCategory('Mouse')"><button class="cat-btn" data-cat="Mouse">Mouse <i class="fa-solid fa-computer-mouse"></i></button></a>
+      </aside>
+
+      <section class="banner">
+        <img src="./store/static/store/images/Mac.jpeg" alt="Angkor PC Shop Banner">
+      </section>
+    </div>
+
+    <section class="products">
+      <div class="section-title" id="home-section-title">
+        <h2>Our <span>Products</span></h2>
+        <p>Browse our wide range of computers, laptops, and accessories (33 items)</p>
+      </div>
+      <div class="product-grid" id="home-product-grid">
+        <div class="product-card" data-category="Computer" data-name="dell xps 15 (2024)">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.13.24.jpg" alt="Dell XPS 15 (2024)" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>Dell XPS 15 (2024)</h3>
+          <p>Screen 15.6&quot; OLED 3.5K 60Hz
+CPU Intel Core Ultra 7 155H
+RAM 32GB DDR5
+Storage 1TB NVMe SSD
+GPU RTX 4060 8GB
+Battery 86Wh ~10h</p>
+          <div class="price-row">
+            <span class="price">$1,500.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(1)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Computer" data-name="asus zenbook 14 oled">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.15.02.jpg" alt="ASUS ZenBook 14 OLED" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>ASUS ZenBook 14 OLED</h3>
+          <p>Screen 14&quot; OLED 2.8K 90Hz
+CPU Intel Core Ultra 7 155H
+RAM 32GB LPDDR5
+Storage 1TB SSD
+GPU Intel Arc
+Battery 75Wh ~12h</p>
+          <div class="price-row">
+            <span class="price">$900.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(2)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple" data-name="macbook air m3 13">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.16.10.jpg" alt="MacBook Air M3 13" loading="lazy">
+          </div>
+          <div class="category-tag">Apple</div>
+          <h3>MacBook Air M3 13</h3>
+          <p>Screen 13.6&quot; Liquid Retina 2560×1664
+CPU Apple M3 (8-core)
+RAM 16GB Unified
+Storage 512GB SSD
+GPU 10-core GPU
+Battery 52.6Wh ~18h</p>
+          <div class="price-row">
+            <span class="price">$999.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(3)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="zephyrus g14 (2024) asus rog">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.17.33.jpg" alt="Zephyrus G14 (2024) ASUS ROG" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>Zephyrus G14 (2024) ASUS ROG</h3>
+          <p>Screen 14&quot; OLED QHD+ 165Hz
+CPU AMD Ryzen 9 8945HS
+RAM 32GB DDR5
+Storage 1TB SSD
+GPU RTX 4060 8GB
+Battery 73Wh ~10h</p>
+          <div class="price-row">
+            <span class="price">$899.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(4)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Computer" data-name="surface laptop 7 13">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.37.19.jpg" alt="Surface Laptop 7 13" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>Surface Laptop 7 13</h3>
+          <p>Screen 13.8&quot; PixelSense 2304×1536 Touch
+CPU Snapdragon X Elite X1E-80-100
+RAM 32GB LPDDR5
+Storage 512GB SSD
+GPU Adreno X1
+Battery 54Wh ~20h</p>
+          <div class="price-row">
+            <span class="price">$1,499.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(5)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="strix scar 18 asus rog">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.38.42.jpg" alt="Strix SCAR 18 ASUS ROG" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>Strix SCAR 18 ASUS ROG</h3>
+          <p>Screen 18&quot; QHD+ 240Hz MiniLED
+CPU Intel Core i9-14900HX
+RAM 32GB DDR5
+Storage 2TB SSD
+GPU RTX 4090 16GB
+Battery 90Wh ~3h gaming</p>
+          <div class="price-row">
+            <span class="price">$2,499.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(6)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Computer" data-name="blade 16 (2024) razer">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.39.31.jpg" alt="Blade 16 (2024) Razer" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>Blade 16 (2024) Razer</h3>
+          <p>Screen 16&quot; OLED QHD+ 240Hz
+CPU Intel Core i9-14900HX
+RAM 32GB DDR5
+Storage 2TB SSD
+GPU RTX 4090 16GB
+Battery 95.2Wh ~4h gaming</p>
+          <div class="price-row">
+            <span class="price">$2,899.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(7)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="flow z13 (2024) asus rog">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.40.36.jpg" alt="Flow Z13 (2024) ASUS ROG" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>Flow Z13 (2024) ASUS ROG</h3>
+          <p>...Screen 13.4&quot; QHD+ 180Hz Touch
+CPU Intel Core i9-13900H
+RAM 16GB LPDDR5
+Storage 1TB SSD
+GPU RTX 4060 8GB
+Battery 56Wh ~6h</p>
+          <div class="price-row">
+            <span class="price">$1,099.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(8)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Computer" data-name="thinkpad x1 carbon lenovo">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.44.55.jpg" alt="ThinkPad X1 Carbon Lenovo" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>ThinkPad X1 Carbon Lenovo</h3>
+          <p>Screen 14&quot; IPS 2.8K 60Hz
+CPU Intel Core Ultra 7 164U
+RAM 32GB LPDDR5
+Storage 1TB SSD
+GPU Intel Iris Xe
+Battery 57Wh ~15h</p>
+          <div class="price-row">
+            <span class="price">$999.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(9)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Computer" data-name="xps 13 plus dell">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.45.38.jpg" alt="XPS 13 Plus Dell" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>XPS 13 Plus Dell</h3>
+          <p>Screen 13.4&quot; OLED 2.8K Touch
+CPU Intel Core Ultra 5 125H
+RAM 16GB LPDDR5
+Storage 512GB SSD
+GPU Intel Arc
+Battery 55Wh ~9h</p>
+          <div class="price-row">
+            <span class="price">$1,299.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(10)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Monitor &amp; Displays" data-name="samsung odyssey g7 32">
+          
+          <div class="img-wrap">
+            <img src="./media/products/PnLJR9DhKThg7hvL72nzFH.jpg" alt="Samsung Odyssey G7 32" loading="lazy">
+          </div>
+          <div class="category-tag">Monitor &amp; Displays</div>
+          <h3>Samsung Odyssey G7 32</h3>
+          <p>Description: Screen 32&quot; QHD 2560x1440 240Hz Curved 1000R Panel VA Response 1ms G-Sync &amp; FreeSync Premium Pro HDR600</p>
+          <div class="price-row">
+            <span class="price">$549.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(11)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Monitor &amp; Displays" data-name="lg ultragear 27gp950">
+          
+          <div class="img-wrap">
+            <img src="./media/products/D-1.jpg" alt="LG UltraGear 27GP950" loading="lazy">
+          </div>
+          <div class="category-tag">Monitor &amp; Displays</div>
+          <h3>LG UltraGear 27GP950</h3>
+          <p>Screen 27&quot; 4K UHD 3840x2160 144Hz Panel Nano IPS Response 1ms HDMI 2.1 G-Sync Compatible HDR400</p>
+          <div class="price-row">
+            <span class="price">$799.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(12)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Monitor &amp; Displays" data-name="asus rog swift pg27aqdm">
+          
+          <div class="img-wrap">
+            <img src="./media/products/asus-rog-swift-oled-pg27aqdm.jpg" alt="ASUS ROG Swift PG27AQDM" loading="lazy">
+          </div>
+          <div class="category-tag">Monitor &amp; Displays</div>
+          <h3>ASUS ROG Swift PG27AQDM</h3>
+          <p>Screen 27&quot; QHD 2560x1440 240Hz Panel OLED Response 0.03ms G-Sync Compatible HDR True Black 400</p>
+          <div class="price-row">
+            <span class="price">$899.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(13)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Monitor &amp; Displays" data-name="dell alienware aw2725df">
+          
+          <div class="img-wrap">
+            <img src="./media/products/monitor-alienware-aw2725df-pdp-hero.avif" alt="Dell Alienware AW2725DF" loading="lazy">
+          </div>
+          <div class="category-tag">Monitor &amp; Displays</div>
+          <h3>Dell Alienware AW2725DF</h3>
+          <p>Screen 27&quot; QHD 2560x1440 280Hz Panel QD-OLED Response 0.03ms NVIDIA G-Sync AMD FreeSync Premium Pro</p>
+          <div class="price-row">
+            <span class="price">$649.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(14)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Monitor &amp; Displays" data-name="msi mag 274qrf-qd">
+          
+          <div class="img-wrap">
+            <img src="./media/products/product_16421394998e3c22d5813d74e8ff6a05b8ef5e5c22.webp" alt="MSI MAG 274QRF-QD" loading="lazy">
+          </div>
+          <div class="category-tag">Monitor &amp; Displays</div>
+          <h3>MSI MAG 274QRF-QD</h3>
+          <p>Screen 27&quot; QHD 2560x1440 165Hz Panel Rapid IPS Response 1ms HDR Ready 95% DCI-P3 Color Gamut</p>
+          <div class="price-row">
+            <span class="price">$450.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(15)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple - Mac" data-name="macbook air 13&quot; m1">
+          
+          <div class="img-wrap">
+            <img src="./media/products/0009424_macbook-air13-inch-m1-8-ram-256gb-ssd-space-grey.webp" alt="MacBook Air 13&quot; M1" loading="lazy">
+          </div>
+          <div class="category-tag">Apple - Mac</div>
+          <h3>MacBook Air 13&quot; M1</h3>
+          <p>Description: Screen 13.3&quot; Retina 2560x1600 CPU Apple M1 (8-core) RAM 8GB Unified Storage 256GB SSD GPU 7-core GPU Battery up to 18h</p>
+          <div class="price-row">
+            <span class="price">$699.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(16)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple - Mac" data-name="macbook pro 13&quot; m1">
+          
+          <div class="img-wrap">
+            <img src="./media/products/m1-macbook-pro-pp-header.png" alt="MacBook Pro 13&quot; M1" loading="lazy">
+          </div>
+          <div class="category-tag">Apple - Mac</div>
+          <h3>MacBook Pro 13&quot; M1</h3>
+          <p>Screen 13.3&quot; Retina 2560x1600 CPU Apple M1 (8-core) RAM 8GB Unified Storage 256GB SSD GPU 8-core GPU Battery up to 20h</p>
+          <div class="price-row">
+            <span class="price">$999.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(17)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple - Mac" data-name="macbook air 13&quot; m2">
+          
+          <div class="img-wrap">
+            <img src="./media/products/406982-12-to-13-inch-laptops-apple-macbook-air-13-inch-2022-m2-8-core-10031728.png" alt="MacBook Air 13&quot; M2" loading="lazy">
+          </div>
+          <div class="category-tag">Apple - Mac</div>
+          <h3>MacBook Air 13&quot; M2</h3>
+          <p>Screen 13.6&quot; Liquid Retina 2560x1664 CPU Apple M2 (8-core) RAM 8GB Unified Storage 256GB SSD GPU 8-core GPU Battery up to 18h</p>
+          <div class="price-row">
+            <span class="price">$899.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(18)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple - Mac" data-name="macbook pro 14&quot; m3 pro">
+          
+          <div class="img-wrap">
+            <img src="./media/products/cc7fe8ef4b13d34f688b89cd038a9873.jpg" alt="MacBook Pro 14&quot; M3 Pro" loading="lazy">
+          </div>
+          <div class="category-tag">Apple - Mac</div>
+          <h3>MacBook Pro 14&quot; M3 Pro</h3>
+          <p>Screen 14.2&quot; Liquid Retina XDR 3024x1964 CPU Apple M3 Pro (12-core) RAM 18GB Unified Storage 512GB SSD GPU 18-core GPU Battery up to 18h</p>
+          <div class="price-row">
+            <span class="price">$1,999.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(19)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple - Mac" data-name="macbook pro 16&quot; m3 max">
+          
+          <div class="img-wrap">
+            <img src="./media/products/apple-macbook-pro-16-inch-macbook-pro-16-inch-m3-max-16-core-silver-2023-good-_wZGrgse.webp" alt="MacBook Pro 16&quot; M3 Max" loading="lazy">
+          </div>
+          <div class="category-tag">Apple - Mac</div>
+          <h3>MacBook Pro 16&quot; M3 Max</h3>
+          <p>Screen 16.2&quot; Liquid Retina XDR 3456x2234 CPU Apple M3 Max (16-core) RAM 36GB Unified Storage 1TB SSD GPU 40-core GPU Battery up to 22h</p>
+          <div class="price-row">
+            <span class="price">$3,499.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(20)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Mouse" data-name="logitech mx master 3s">
+          
+          <div class="img-wrap">
+            <img src="./media/products/mx-master-3s-top-view-pale-grey.png" alt="Logitech MX Master 3S" loading="lazy">
+          </div>
+          <div class="category-tag">Mouse</div>
+          <h3>Logitech MX Master 3S</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$99.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(21)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Mouse" data-name="razer deathadder v3">
+          
+          <div class="img-wrap">
+            <img src="./media/products/RazerDeathAdderV3ProWhite1_1200x.webp" alt="Razer DeathAdder V3" loading="lazy">
+          </div>
+          <div class="category-tag">Mouse</div>
+          <h3>Razer DeathAdder V3</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$59.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(22)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Mouse" data-name="steelseries rival 5">
+          
+          <div class="img-wrap">
+            <img src="./media/products/UCqJ1lsSefnGLebIW7kE5OheMcFaHXLDf82BSfrG.webp" alt="SteelSeries Rival 5" loading="lazy">
+          </div>
+          <div class="category-tag">Mouse</div>
+          <h3>SteelSeries Rival 5</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$59.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(23)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Mouse" data-name="corsair m75 wireless">
+          
+          <div class="img-wrap">
+            <img src="./media/products/HRYT2_AV1.jpeg" alt="Corsair M75 Wireless" loading="lazy">
+          </div>
+          <div class="category-tag">Mouse</div>
+          <h3>Corsair M75 Wireless</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$69.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(24)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Mouse" data-name="apple magic mouse">
+          
+          <div class="img-wrap">
+            <img src="./media/products/s-l400.jpg" alt="Apple Magic Mouse" loading="lazy">
+          </div>
+          <div class="category-tag">Mouse</div>
+          <h3>Apple Magic Mouse</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$79.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(25)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Keyboard" data-name="keychron v6">
+          
+          <div class="img-wrap">
+            <img src="./media/products/V6M-R3.webp" alt="Keychron V6" loading="lazy">
+          </div>
+          <div class="category-tag">Keyboard</div>
+          <h3>Keychron V6</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$79.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(26)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Keyboard" data-name="logitech mx keys">
+          
+          <div class="img-wrap">
+            <img src="./media/products/mx-keys-business-key-features-backlighting.webp" alt="Logitech MX Keys" loading="lazy">
+          </div>
+          <div class="category-tag">Keyboard</div>
+          <h3>Logitech MX Keys</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$39.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(27)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Keyboard" data-name="razer blackwidow v4">
+          
+          <div class="img-wrap">
+            <img src="./media/products/razer-blackwidow-v4-hero-desktop.webp" alt="Razer BlackWidow V4" loading="lazy">
+          </div>
+          <div class="category-tag">Keyboard</div>
+          <h3>Razer BlackWidow V4</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$89.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(28)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Keyboard" data-name="steelseries apex pro">
+          
+          <div class="img-wrap">
+            <img src="./media/products/apex_pro_tkl_wl_img_buy_02.webp" alt="SteelSeries Apex Pro" loading="lazy">
+          </div>
+          <div class="category-tag">Keyboard</div>
+          <h3>SteelSeries Apex Pro</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$129.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(29)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Keyboard" data-name="nuphy node75">
+          
+          <div class="img-wrap">
+            <img src="./media/products/NuPhy_Node_75_Low-Profile_Lunar_White_f5f5f5_1800x_8307cd09-e40f-44ae-9f53-149_Z492zo6.webp" alt="NuPhy Node75" loading="lazy">
+          </div>
+          <div class="category-tag">Keyboard</div>
+          <h3>NuPhy Node75</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$49.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(30)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="msi katana 15">
+          
+          <div class="img-wrap">
+            <img src="./media/products/product_174521807461ffa4f9c2de564cda2daeac3bf2e6e8.webp" alt="MSI Katana 15" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>MSI Katana 15</h3>
+          <p>15.6&quot; FHD 144Hz, Intel Core i7, RTX 4060, 16GB RAM, 1TB SSD. Great for AAA gaming.</p>
+          <div class="price-row">
+            <span class="price">$1,199.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(31)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="msi cyborg 15">
+          
+          <div class="img-wrap">
+            <img src="./media/products/MSI_Cyborg_15__Black_Edition-800x800.png" alt="MSI Cyborg 15" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>MSI Cyborg 15</h3>
+          <p>15.6&quot; FHD 144Hz, Intel Core i7, RTX 4050, 16GB RAM, 512GB SSD. Lightweight gaming laptop.</p>
+          <div class="price-row">
+            <span class="price">$999.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(32)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="rog">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10_EU4ijAr.38.42.jpg" alt="Rog" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>Rog</h3>
+          <p>Rog</p>
+          <div class="price-row">
+            <span class="price">$899.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(33)">🛒 Add to Cart</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== SHOP PAGE ===================== -->
+  <div class="page" id="page-shop">
+    <div class="section-title" style="padding-top:30px">
+      <h2>Shop <span>All Products</span></h2>
+      <p>Find exactly what you're looking for</p>
+    </div>
+
+    <div class="shop-toolbar">
+      <button class="shop-cat-btn cat-active" data-cat="">All</button>
+      <button class="shop-cat-btn" data-cat="Computer">Computer</button>
+      <button class="shop-cat-btn" data-cat="Gaming">Gaming</button>
+      <button class="shop-cat-btn" data-cat="Apple">Apple - Mac</button>
+      <button class="shop-cat-btn" data-cat="Monitor">Monitor &amp; Displays</button>
+      <button class="shop-cat-btn" data-cat="Keyboard">Keyboard</button>
+      <button class="shop-cat-btn" data-cat="Mouse">Mouse</button>
+    </div>
+
+    <section class="products" style="padding-top:0">
+      <div class="product-grid" id="shop-product-grid">
+        <div class="product-card" data-category="Computer" data-name="dell xps 15 (2024)">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.13.24.jpg" alt="Dell XPS 15 (2024)" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>Dell XPS 15 (2024)</h3>
+          <p>Screen 15.6&quot; OLED 3.5K 60Hz
+CPU Intel Core Ultra 7 155H
+RAM 32GB DDR5
+Storage 1TB NVMe SSD
+GPU RTX 4060 8GB
+Battery 86Wh ~10h</p>
+          <div class="price-row">
+            <span class="price">$1,500.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(1)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Computer" data-name="asus zenbook 14 oled">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.15.02.jpg" alt="ASUS ZenBook 14 OLED" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>ASUS ZenBook 14 OLED</h3>
+          <p>Screen 14&quot; OLED 2.8K 90Hz
+CPU Intel Core Ultra 7 155H
+RAM 32GB LPDDR5
+Storage 1TB SSD
+GPU Intel Arc
+Battery 75Wh ~12h</p>
+          <div class="price-row">
+            <span class="price">$900.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(2)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple" data-name="macbook air m3 13">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.16.10.jpg" alt="MacBook Air M3 13" loading="lazy">
+          </div>
+          <div class="category-tag">Apple</div>
+          <h3>MacBook Air M3 13</h3>
+          <p>Screen 13.6&quot; Liquid Retina 2560×1664
+CPU Apple M3 (8-core)
+RAM 16GB Unified
+Storage 512GB SSD
+GPU 10-core GPU
+Battery 52.6Wh ~18h</p>
+          <div class="price-row">
+            <span class="price">$999.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(3)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="zephyrus g14 (2024) asus rog">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.17.33.jpg" alt="Zephyrus G14 (2024) ASUS ROG" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>Zephyrus G14 (2024) ASUS ROG</h3>
+          <p>Screen 14&quot; OLED QHD+ 165Hz
+CPU AMD Ryzen 9 8945HS
+RAM 32GB DDR5
+Storage 1TB SSD
+GPU RTX 4060 8GB
+Battery 73Wh ~10h</p>
+          <div class="price-row">
+            <span class="price">$899.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(4)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Computer" data-name="surface laptop 7 13">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.37.19.jpg" alt="Surface Laptop 7 13" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>Surface Laptop 7 13</h3>
+          <p>Screen 13.8&quot; PixelSense 2304×1536 Touch
+CPU Snapdragon X Elite X1E-80-100
+RAM 32GB LPDDR5
+Storage 512GB SSD
+GPU Adreno X1
+Battery 54Wh ~20h</p>
+          <div class="price-row">
+            <span class="price">$1,499.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(5)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="strix scar 18 asus rog">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.38.42.jpg" alt="Strix SCAR 18 ASUS ROG" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>Strix SCAR 18 ASUS ROG</h3>
+          <p>Screen 18&quot; QHD+ 240Hz MiniLED
+CPU Intel Core i9-14900HX
+RAM 32GB DDR5
+Storage 2TB SSD
+GPU RTX 4090 16GB
+Battery 90Wh ~3h gaming</p>
+          <div class="price-row">
+            <span class="price">$2,499.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(6)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Computer" data-name="blade 16 (2024) razer">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.39.31.jpg" alt="Blade 16 (2024) Razer" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>Blade 16 (2024) Razer</h3>
+          <p>Screen 16&quot; OLED QHD+ 240Hz
+CPU Intel Core i9-14900HX
+RAM 32GB DDR5
+Storage 2TB SSD
+GPU RTX 4090 16GB
+Battery 95.2Wh ~4h gaming</p>
+          <div class="price-row">
+            <span class="price">$2,899.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(7)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="flow z13 (2024) asus rog">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.40.36.jpg" alt="Flow Z13 (2024) ASUS ROG" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>Flow Z13 (2024) ASUS ROG</h3>
+          <p>...Screen 13.4&quot; QHD+ 180Hz Touch
+CPU Intel Core i9-13900H
+RAM 16GB LPDDR5
+Storage 1TB SSD
+GPU RTX 4060 8GB
+Battery 56Wh ~6h</p>
+          <div class="price-row">
+            <span class="price">$1,099.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(8)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Computer" data-name="thinkpad x1 carbon lenovo">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.44.55.jpg" alt="ThinkPad X1 Carbon Lenovo" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>ThinkPad X1 Carbon Lenovo</h3>
+          <p>Screen 14&quot; IPS 2.8K 60Hz
+CPU Intel Core Ultra 7 164U
+RAM 32GB LPDDR5
+Storage 1TB SSD
+GPU Intel Iris Xe
+Battery 57Wh ~15h</p>
+          <div class="price-row">
+            <span class="price">$999.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(9)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Computer" data-name="xps 13 plus dell">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.45.38.jpg" alt="XPS 13 Plus Dell" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>XPS 13 Plus Dell</h3>
+          <p>Screen 13.4&quot; OLED 2.8K Touch
+CPU Intel Core Ultra 5 125H
+RAM 16GB LPDDR5
+Storage 512GB SSD
+GPU Intel Arc
+Battery 55Wh ~9h</p>
+          <div class="price-row">
+            <span class="price">$1,299.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(10)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Monitor &amp; Displays" data-name="samsung odyssey g7 32">
+          
+          <div class="img-wrap">
+            <img src="./media/products/PnLJR9DhKThg7hvL72nzFH.jpg" alt="Samsung Odyssey G7 32" loading="lazy">
+          </div>
+          <div class="category-tag">Monitor &amp; Displays</div>
+          <h3>Samsung Odyssey G7 32</h3>
+          <p>Description: Screen 32&quot; QHD 2560x1440 240Hz Curved 1000R Panel VA Response 1ms G-Sync &amp; FreeSync Premium Pro HDR600</p>
+          <div class="price-row">
+            <span class="price">$549.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(11)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Monitor &amp; Displays" data-name="lg ultragear 27gp950">
+          
+          <div class="img-wrap">
+            <img src="./media/products/D-1.jpg" alt="LG UltraGear 27GP950" loading="lazy">
+          </div>
+          <div class="category-tag">Monitor &amp; Displays</div>
+          <h3>LG UltraGear 27GP950</h3>
+          <p>Screen 27&quot; 4K UHD 3840x2160 144Hz Panel Nano IPS Response 1ms HDMI 2.1 G-Sync Compatible HDR400</p>
+          <div class="price-row">
+            <span class="price">$799.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(12)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Monitor &amp; Displays" data-name="asus rog swift pg27aqdm">
+          
+          <div class="img-wrap">
+            <img src="./media/products/asus-rog-swift-oled-pg27aqdm.jpg" alt="ASUS ROG Swift PG27AQDM" loading="lazy">
+          </div>
+          <div class="category-tag">Monitor &amp; Displays</div>
+          <h3>ASUS ROG Swift PG27AQDM</h3>
+          <p>Screen 27&quot; QHD 2560x1440 240Hz Panel OLED Response 0.03ms G-Sync Compatible HDR True Black 400</p>
+          <div class="price-row">
+            <span class="price">$899.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(13)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Monitor &amp; Displays" data-name="dell alienware aw2725df">
+          
+          <div class="img-wrap">
+            <img src="./media/products/monitor-alienware-aw2725df-pdp-hero.avif" alt="Dell Alienware AW2725DF" loading="lazy">
+          </div>
+          <div class="category-tag">Monitor &amp; Displays</div>
+          <h3>Dell Alienware AW2725DF</h3>
+          <p>Screen 27&quot; QHD 2560x1440 280Hz Panel QD-OLED Response 0.03ms NVIDIA G-Sync AMD FreeSync Premium Pro</p>
+          <div class="price-row">
+            <span class="price">$649.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(14)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Monitor &amp; Displays" data-name="msi mag 274qrf-qd">
+          
+          <div class="img-wrap">
+            <img src="./media/products/product_16421394998e3c22d5813d74e8ff6a05b8ef5e5c22.webp" alt="MSI MAG 274QRF-QD" loading="lazy">
+          </div>
+          <div class="category-tag">Monitor &amp; Displays</div>
+          <h3>MSI MAG 274QRF-QD</h3>
+          <p>Screen 27&quot; QHD 2560x1440 165Hz Panel Rapid IPS Response 1ms HDR Ready 95% DCI-P3 Color Gamut</p>
+          <div class="price-row">
+            <span class="price">$450.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(15)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple - Mac" data-name="macbook air 13&quot; m1">
+          
+          <div class="img-wrap">
+            <img src="./media/products/0009424_macbook-air13-inch-m1-8-ram-256gb-ssd-space-grey.webp" alt="MacBook Air 13&quot; M1" loading="lazy">
+          </div>
+          <div class="category-tag">Apple - Mac</div>
+          <h3>MacBook Air 13&quot; M1</h3>
+          <p>Description: Screen 13.3&quot; Retina 2560x1600 CPU Apple M1 (8-core) RAM 8GB Unified Storage 256GB SSD GPU 7-core GPU Battery up to 18h</p>
+          <div class="price-row">
+            <span class="price">$699.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(16)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple - Mac" data-name="macbook pro 13&quot; m1">
+          
+          <div class="img-wrap">
+            <img src="./media/products/m1-macbook-pro-pp-header.png" alt="MacBook Pro 13&quot; M1" loading="lazy">
+          </div>
+          <div class="category-tag">Apple - Mac</div>
+          <h3>MacBook Pro 13&quot; M1</h3>
+          <p>Screen 13.3&quot; Retina 2560x1600 CPU Apple M1 (8-core) RAM 8GB Unified Storage 256GB SSD GPU 8-core GPU Battery up to 20h</p>
+          <div class="price-row">
+            <span class="price">$999.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(17)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple - Mac" data-name="macbook air 13&quot; m2">
+          
+          <div class="img-wrap">
+            <img src="./media/products/406982-12-to-13-inch-laptops-apple-macbook-air-13-inch-2022-m2-8-core-10031728.png" alt="MacBook Air 13&quot; M2" loading="lazy">
+          </div>
+          <div class="category-tag">Apple - Mac</div>
+          <h3>MacBook Air 13&quot; M2</h3>
+          <p>Screen 13.6&quot; Liquid Retina 2560x1664 CPU Apple M2 (8-core) RAM 8GB Unified Storage 256GB SSD GPU 8-core GPU Battery up to 18h</p>
+          <div class="price-row">
+            <span class="price">$899.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(18)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple - Mac" data-name="macbook pro 14&quot; m3 pro">
+          
+          <div class="img-wrap">
+            <img src="./media/products/cc7fe8ef4b13d34f688b89cd038a9873.jpg" alt="MacBook Pro 14&quot; M3 Pro" loading="lazy">
+          </div>
+          <div class="category-tag">Apple - Mac</div>
+          <h3>MacBook Pro 14&quot; M3 Pro</h3>
+          <p>Screen 14.2&quot; Liquid Retina XDR 3024x1964 CPU Apple M3 Pro (12-core) RAM 18GB Unified Storage 512GB SSD GPU 18-core GPU Battery up to 18h</p>
+          <div class="price-row">
+            <span class="price">$1,999.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(19)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple - Mac" data-name="macbook pro 16&quot; m3 max">
+          
+          <div class="img-wrap">
+            <img src="./media/products/apple-macbook-pro-16-inch-macbook-pro-16-inch-m3-max-16-core-silver-2023-good-_wZGrgse.webp" alt="MacBook Pro 16&quot; M3 Max" loading="lazy">
+          </div>
+          <div class="category-tag">Apple - Mac</div>
+          <h3>MacBook Pro 16&quot; M3 Max</h3>
+          <p>Screen 16.2&quot; Liquid Retina XDR 3456x2234 CPU Apple M3 Max (16-core) RAM 36GB Unified Storage 1TB SSD GPU 40-core GPU Battery up to 22h</p>
+          <div class="price-row">
+            <span class="price">$3,499.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(20)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Mouse" data-name="logitech mx master 3s">
+          
+          <div class="img-wrap">
+            <img src="./media/products/mx-master-3s-top-view-pale-grey.png" alt="Logitech MX Master 3S" loading="lazy">
+          </div>
+          <div class="category-tag">Mouse</div>
+          <h3>Logitech MX Master 3S</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$99.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(21)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Mouse" data-name="razer deathadder v3">
+          
+          <div class="img-wrap">
+            <img src="./media/products/RazerDeathAdderV3ProWhite1_1200x.webp" alt="Razer DeathAdder V3" loading="lazy">
+          </div>
+          <div class="category-tag">Mouse</div>
+          <h3>Razer DeathAdder V3</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$59.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(22)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Mouse" data-name="steelseries rival 5">
+          
+          <div class="img-wrap">
+            <img src="./media/products/UCqJ1lsSefnGLebIW7kE5OheMcFaHXLDf82BSfrG.webp" alt="SteelSeries Rival 5" loading="lazy">
+          </div>
+          <div class="category-tag">Mouse</div>
+          <h3>SteelSeries Rival 5</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$59.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(23)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Mouse" data-name="corsair m75 wireless">
+          
+          <div class="img-wrap">
+            <img src="./media/products/HRYT2_AV1.jpeg" alt="Corsair M75 Wireless" loading="lazy">
+          </div>
+          <div class="category-tag">Mouse</div>
+          <h3>Corsair M75 Wireless</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$69.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(24)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Mouse" data-name="apple magic mouse">
+          
+          <div class="img-wrap">
+            <img src="./media/products/s-l400.jpg" alt="Apple Magic Mouse" loading="lazy">
+          </div>
+          <div class="category-tag">Mouse</div>
+          <h3>Apple Magic Mouse</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$79.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(25)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Keyboard" data-name="keychron v6">
+          
+          <div class="img-wrap">
+            <img src="./media/products/V6M-R3.webp" alt="Keychron V6" loading="lazy">
+          </div>
+          <div class="category-tag">Keyboard</div>
+          <h3>Keychron V6</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$79.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(26)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Keyboard" data-name="logitech mx keys">
+          
+          <div class="img-wrap">
+            <img src="./media/products/mx-keys-business-key-features-backlighting.webp" alt="Logitech MX Keys" loading="lazy">
+          </div>
+          <div class="category-tag">Keyboard</div>
+          <h3>Logitech MX Keys</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$39.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(27)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Keyboard" data-name="razer blackwidow v4">
+          
+          <div class="img-wrap">
+            <img src="./media/products/razer-blackwidow-v4-hero-desktop.webp" alt="Razer BlackWidow V4" loading="lazy">
+          </div>
+          <div class="category-tag">Keyboard</div>
+          <h3>Razer BlackWidow V4</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$89.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(28)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Keyboard" data-name="steelseries apex pro">
+          
+          <div class="img-wrap">
+            <img src="./media/products/apex_pro_tkl_wl_img_buy_02.webp" alt="SteelSeries Apex Pro" loading="lazy">
+          </div>
+          <div class="category-tag">Keyboard</div>
+          <h3>SteelSeries Apex Pro</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$129.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(29)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Keyboard" data-name="nuphy node75">
+          
+          <div class="img-wrap">
+            <img src="./media/products/NuPhy_Node_75_Low-Profile_Lunar_White_f5f5f5_1800x_8307cd09-e40f-44ae-9f53-149_Z492zo6.webp" alt="NuPhy Node75" loading="lazy">
+          </div>
+          <div class="category-tag">Keyboard</div>
+          <h3>NuPhy Node75</h3>
+          <p></p>
+          <div class="price-row">
+            <span class="price">$49.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(30)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="msi katana 15">
+          
+          <div class="img-wrap">
+            <img src="./media/products/product_174521807461ffa4f9c2de564cda2daeac3bf2e6e8.webp" alt="MSI Katana 15" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>MSI Katana 15</h3>
+          <p>15.6&quot; FHD 144Hz, Intel Core i7, RTX 4060, 16GB RAM, 1TB SSD. Great for AAA gaming.</p>
+          <div class="price-row">
+            <span class="price">$1,199.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(31)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="msi cyborg 15">
+          
+          <div class="img-wrap">
+            <img src="./media/products/MSI_Cyborg_15__Black_Edition-800x800.png" alt="MSI Cyborg 15" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>MSI Cyborg 15</h3>
+          <p>15.6&quot; FHD 144Hz, Intel Core i7, RTX 4050, 16GB RAM, 512GB SSD. Lightweight gaming laptop.</p>
+          <div class="price-row">
+            <span class="price">$999.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(32)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="rog">
+          
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10_EU4ijAr.38.42.jpg" alt="Rog" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>Rog</h3>
+          <p>Rog</p>
+          <div class="price-row">
+            <span class="price">$899.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(33)">🛒 Add to Cart</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== SPECIAL OFFER PAGE ===================== -->
+  <div class="page" id="page-offer">
+    <div class="offer-hero">
+      <div class="offer-text">
+        <h2>🔥 Special Offer This Week</h2>
+        <p>Get up to 15% off on selected laptops, monitors, and gaming gear. Limited stock — visit our store in Phnom Penh or order online today!</p>
+      </div>
+      <div class="offer-badge">
+        15% OFF
+        <span>On selected items</span>
+      </div>
+    </div>
+
+    <div class="offer-timer">
+      <div><span id="d">00</span><small>Days</small></div>
+      <div><span id="h">00</span><small>Hours</small></div>
+      <div><span id="m">00</span><small>Minutes</small></div>
+      <div><span id="s">00</span><small>Seconds</small></div>
+    </div>
+
+    <section class="products" style="padding-top:0">
+      <div class="section-title">
+        <h2>Deals <span>For You</span></h2>
+        <p>Hand-picked discounts on top products</p>
+      </div>
+      <div class="product-grid">
+        <div class="product-card" data-category="Computer" data-name="dell xps 15 (2024)">
+          <span class="badge">-15%</span>
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.13.24.jpg" alt="Dell XPS 15 (2024)" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>Dell XPS 15 (2024)</h3>
+          <p>Screen 15.6&quot; OLED 3.5K 60Hz
+CPU Intel Core Ultra 7 155H
+RAM 32GB DDR5
+Storage 1TB NVMe SSD
+GPU RTX 4060 8GB
+Battery 86Wh ~10h</p>
+          <div class="price-row">
+            <span class="price">$1,500.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(1)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Computer" data-name="asus zenbook 14 oled">
+          <span class="badge">-15%</span>
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.15.02.jpg" alt="ASUS ZenBook 14 OLED" loading="lazy">
+          </div>
+          <div class="category-tag">Computer</div>
+          <h3>ASUS ZenBook 14 OLED</h3>
+          <p>Screen 14&quot; OLED 2.8K 90Hz
+CPU Intel Core Ultra 7 155H
+RAM 32GB LPDDR5
+Storage 1TB SSD
+GPU Intel Arc
+Battery 75Wh ~12h</p>
+          <div class="price-row">
+            <span class="price">$900.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(2)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Apple" data-name="macbook air m3 13">
+          <span class="badge">-15%</span>
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.16.10.jpg" alt="MacBook Air M3 13" loading="lazy">
+          </div>
+          <div class="category-tag">Apple</div>
+          <h3>MacBook Air M3 13</h3>
+          <p>Screen 13.6&quot; Liquid Retina 2560×1664
+CPU Apple M3 (8-core)
+RAM 16GB Unified
+Storage 512GB SSD
+GPU 10-core GPU
+Battery 52.6Wh ~18h</p>
+          <div class="price-row">
+            <span class="price">$999.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(3)">🛒 Add to Cart</button></div>
+        </div>
+        <div class="product-card" data-category="Gaming" data-name="zephyrus g14 (2024) asus rog">
+          <span class="badge">-15%</span>
+          <div class="img-wrap">
+            <img src="./media/products/2026-06-11_10.17.33.jpg" alt="Zephyrus G14 (2024) ASUS ROG" loading="lazy">
+          </div>
+          <div class="category-tag">Gaming</div>
+          <h3>Zephyrus G14 (2024) ASUS ROG</h3>
+          <p>Screen 14&quot; OLED QHD+ 165Hz
+CPU AMD Ryzen 9 8945HS
+RAM 32GB DDR5
+Storage 1TB SSD
+GPU RTX 4060 8GB
+Battery 73Wh ~10h</p>
+          <div class="price-row">
+            <span class="price">$899.00</span>
+          </div>
+          <div style="margin-top:8px"><button type="button" class="add-btn" onclick="addToCart(4)">🛒 Add to Cart</button></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== ABOUT PAGE ===================== -->
+  <div class="page" id="page-about">
+    <section class="about-section">
+      <div class="about-img">
+        <i class="fa-solid fa-shop"></i>
+      </div>
+      <div class="about-text">
+        <h2>About <span style="color:var(--primary)">Angkor PC Shop</span></h2>
+        <p>
+          Angkor PC Shop is Cambodia's trusted destination for computers, laptops, monitors,
+          and accessories. Based in Phnom Penh, we offer genuine products from top brands like
+          Apple, ASUS, Dell, Razer, and more — with friendly support and nationwide delivery.
+        </p>
+        <p>
+          Whether you need a powerful gaming rig, a reliable laptop for work, or the perfect
+          accessories to complete your setup, our team is here to help you find exactly what
+          you need at the best price.
+        </p>
+        <div class="about-stats">
+          <div><h3>500+</h3><p>Products</p></div>
+          <div><h3>1000+</h3><p>Happy Customers</p></div>
+          <div><h3>10+</h3><p>Brands</p></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="values-grid">
+      <div class="value-card"><i class="fa-solid fa-truck-fast"></i><h4>Fast Delivery</h4><p>Nationwide shipping with quick turnaround times across Cambodia.</p></div>
+      <div class="value-card"><i class="fa-solid fa-shield-halved"></i><h4>Genuine Products</h4><p>100% authentic products with full manufacturer warranty.</p></div>
+      <div class="value-card"><i class="fa-solid fa-headset"></i><h4>Friendly Support</h4><p>Our team is ready to help you choose the right product.</p></div>
+      <div class="value-card"><i class="fa-solid fa-tags"></i><h4>Best Prices</h4><p>Competitive pricing with regular deals and promotions.</p></div>
+    </div>
+  </div>
+
+  <!-- ===================== CONTACT PAGE ===================== -->
+  <div class="page" id="page-contact">
+    <section class="contact-section">
+      <div class="section-title">
+        <h2>Contact <span>Us</span></h2>
+        <p>Have a question? Reach out to us anytime</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card"><i class="fa-solid fa-location-dot"></i><h4>Our Location</h4><p>Phnom Penh, Cambodia</p></div>
+        <div class="contact-card"><i class="fa-solid fa-phone"></i><h4>Call Us</h4><p>093 485 803<br>096 795 6350</p></div>
+        <div class="contact-card"><i class="fa-solid fa-envelope"></i><h4>Email Us</h4><p>Angkorshop@gmail.com</p></div>
+        <div class="contact-card"><i class="fa-solid fa-clock"></i><h4>Opening Hours</h4><p>Mon - Sat: 8:00 - 20:00</p></div>
+      </div>
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Subject">
+        <textarea rows="4" placeholder="Your Message"></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h3>Angkor PC Shop</h3>
+        <p>Your trusted computer &amp; technology store in Cambodia. Year 1 CS E-Commerce Project built with Django, HTML, CSS &amp; JavaScript.</p>
+        <div class="footer-socials">
+          <i class="fa-brands fa-facebook"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-telegram"></i>
+          <i class="fa-brands fa-tiktok"></i>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><button class="tab-btn footer-link" data-page="home">Home</button></li>
+          <li><button class="tab-btn footer-link" data-page="shop">Shop</button></li>
+          <li><button class="tab-btn footer-link" data-page="offer">Special Offer</button></li>
+          <li><button class="tab-btn footer-link" data-page="about">About</button></li>
+          <li><button class="tab-btn footer-link" data-page="contact">Contact Us</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="showPage('home');filterCategory('Computer')">Computer</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('home');filterCategory('Gaming')">Gaming</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('home');filterCategory('Apple')">Apple - Mac</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('home');filterCategory('Monitor')">Monitor &amp; Displays</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('home');filterCategory('Keyboard')">Keyboard</a></li>
+          <li><a href="javascript:void(0)" onclick="showPage('home');filterCategory('Mouse')">Mouse</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact Info</h4>
+        <ul>
+          <li><i class="fa-solid fa-location-dot"></i> Phnom Penh, Cambodia</li>
+          <li><i class="fa-solid fa-phone"></i> 093 485 803</li>
+          <li><i class="fa-solid fa-envelope"></i> angkorpcshop@gmail.com</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 Angkor PC Shop. Built by Sovannphoum Hun.</div>
+  </footer>
+
+  <!-- CART SIDEBAR -->
+  <div id="cart-overlay" onclick="closeCart()" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:998"></div>
+  <div id="cart-sidebar" style="position:fixed;top:0;right:-420px;width:420px;max-width:92vw;height:100%;background:#fff;z-index:999;box-shadow:-4px 0 24px rgba(0,0,0,0.15);transition:right 0.3s ease;display:flex;flex-direction:column">
+    <div style="background:#1a1a2e;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:17px;font-weight:700"><i class="fa-solid fa-cart-shopping"></i> Your Cart</span>
+      <button onclick="closeCart()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer">&times;</button>
+    </div>
+    <div id="cart-items-list" style="flex:1;overflow-y:auto;padding:16px"></div>
+    <div style="padding:16px;border-top:1px solid #f0f0f0">
+      <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:700;margin-bottom:12px">
+        <span>Total:</span><span id="cart-total-display" style="color:#2a6bd1">$0.00</span>
+      </div>
+      <button onclick="openCheckout()" style="width:100%;padding:13px;background:linear-gradient(135deg,#2a6bd1,#1a4fa0);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer">
+        <i class="fa-solid fa-credit-card"></i> Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkout-overlay" onclick="closeCheckout()" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:1000"></div>
+  <div id="checkout-modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:92%;max-width:760px;background:#fff;border-radius:20px;z-index:1001;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.2)">
+    <div style="background:#1a1a2e;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:17px;font-weight:700"><i class="fa-solid fa-wallet"></i> Demo Checkout</span>
+      <button onclick="closeCheckout()" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer">&times;</button>
+    </div>
+    <div style="padding:22px;max-height:75vh;overflow-y:auto">
+      <div id="checkout-items-list"></div>
+      <div style="background:#f8f9fa;border-radius:10px;padding:14px;margin:14px 0">
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:#666;margin-bottom:6px"><span>Shipping</span><span style="color:#16a34a">Free</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:700;color:#1a1a2e"><span>Total</span><span id="checkout-total-final">$0.00</span></div>
+      </div>
+      <button onclick="confirmDemoOrder()" style="width:100%;padding:13px;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer">
+        Confirm Demo Order — <span id="confirm-total">$0.00</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="toast" style="display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1a1a2e;color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:2000;box-shadow:0 10px 28px rgba(0,0,0,0.25)"></div>
+
+  <style>
+    .footer-link { background:none;border:none;color:#9aa0ab;padding:0;font-size:13px;cursor:pointer;font-family:inherit; }
+    .footer-link:hover { color:var(--accent); }
+    #search-suggestions { display:none;position:absolute;top:115%;left:0;right:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.2);z-index:999;overflow:hidden;max-height:360px;overflow-y:auto; }
+    .sugg-item { padding:12px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #f3f4f6;font-size:14px;color:#1c1c1c; }
+    .sugg-item:hover { background:#f4f6f9; }
+    .sugg-price { font-size:12px;color:#2a6bd1;font-weight:700; }
+  </style>
+
+  <script>
+    var PRODUCTS = [{"id": 1, "name": "Dell XPS 15 (2024)", "description": "Screen 15.6\" OLED 3.5K 60Hz\r\nCPU Intel Core Ultra 7 155H\r\nRAM 32GB DDR5\r\nStorage 1TB NVMe SSD\r\nGPU RTX 4060 8GB\r\nBattery 86Wh ~10h", "price": 1500.0, "image": "./media/products/2026-06-11_10.13.24.jpg", "category": "Computer", "in_stock": true}, {"id": 2, "name": "ASUS ZenBook 14 OLED", "description": "Screen 14\" OLED 2.8K 90Hz\r\nCPU Intel Core Ultra 7 155H\r\nRAM 32GB LPDDR5\r\nStorage 1TB SSD\r\nGPU Intel Arc\r\nBattery 75Wh ~12h", "price": 900.0, "image": "./media/products/2026-06-11_10.15.02.jpg", "category": "Computer", "in_stock": true}, {"id": 3, "name": "MacBook Air M3 13", "description": "Screen 13.6\" Liquid Retina 2560×1664\r\nCPU Apple M3 (8-core)\r\nRAM 16GB Unified\r\nStorage 512GB SSD\r\nGPU 10-core GPU\r\nBattery 52.6Wh ~18h", "price": 999.0, "image": "./media/products/2026-06-11_10.16.10.jpg", "category": "Apple", "in_stock": true}, {"id": 4, "name": "Zephyrus G14 (2024) ASUS ROG", "description": "Screen 14\" OLED QHD+ 165Hz\r\nCPU AMD Ryzen 9 8945HS\r\nRAM 32GB DDR5\r\nStorage 1TB SSD\r\nGPU RTX 4060 8GB\r\nBattery 73Wh ~10h", "price": 899.0, "image": "./media/products/2026-06-11_10.17.33.jpg", "category": "Gaming", "in_stock": true}, {"id": 5, "name": "Surface Laptop 7 13", "description": "Screen 13.8\" PixelSense 2304×1536 Touch\r\nCPU Snapdragon X Elite X1E-80-100\r\nRAM 32GB LPDDR5\r\nStorage 512GB SSD\r\nGPU Adreno X1\r\nBattery 54Wh ~20h", "price": 1499.0, "image": "./media/products/2026-06-11_10.37.19.jpg", "category": "Computer", "in_stock": true}, {"id": 6, "name": "Strix SCAR 18 ASUS ROG", "description": "Screen 18\" QHD+ 240Hz MiniLED\r\nCPU Intel Core i9-14900HX\r\nRAM 32GB DDR5\r\nStorage 2TB SSD\r\nGPU RTX 4090 16GB\r\nBattery 90Wh ~3h gaming", "price": 2499.0, "image": "./media/products/2026-06-11_10.38.42.jpg", "category": "Gaming", "in_stock": true}, {"id": 7, "name": "Blade 16 (2024) Razer", "description": "Screen 16\" OLED QHD+ 240Hz\r\nCPU Intel Core i9-14900HX\r\nRAM 32GB DDR5\r\nStorage 2TB SSD\r\nGPU RTX 4090 16GB\r\nBattery 95.2Wh ~4h gaming", "price": 2899.0, "image": "./media/products/2026-06-11_10.39.31.jpg", "category": "Computer", "in_stock": true}, {"id": 8, "name": "Flow Z13 (2024) ASUS ROG", "description": "...Screen 13.4\" QHD+ 180Hz Touch\r\nCPU Intel Core i9-13900H\r\nRAM 16GB LPDDR5\r\nStorage 1TB SSD\r\nGPU RTX 4060 8GB\r\nBattery 56Wh ~6h", "price": 1099.0, "image": "./media/products/2026-06-11_10.40.36.jpg", "category": "Gaming", "in_stock": true}, {"id": 9, "name": "ThinkPad X1 Carbon Lenovo", "description": "Screen 14\" IPS 2.8K 60Hz\r\nCPU Intel Core Ultra 7 164U\r\nRAM 32GB LPDDR5\r\nStorage 1TB SSD\r\nGPU Intel Iris Xe\r\nBattery 57Wh ~15h", "price": 999.0, "image": "./media/products/2026-06-11_10.44.55.jpg", "category": "Computer", "in_stock": true}, {"id": 10, "name": "XPS 13 Plus Dell", "description": "Screen 13.4\" OLED 2.8K Touch\r\nCPU Intel Core Ultra 5 125H\r\nRAM 16GB LPDDR5\r\nStorage 512GB SSD\r\nGPU Intel Arc\r\nBattery 55Wh ~9h", "price": 1299.0, "image": "./media/products/2026-06-11_10.45.38.jpg", "category": "Computer", "in_stock": true}, {"id": 11, "name": "Samsung Odyssey G7 32", "description": "Description: Screen 32\" QHD 2560x1440 240Hz Curved 1000R Panel VA Response 1ms G-Sync & FreeSync Premium Pro HDR600", "price": 549.0, "image": "./media/products/PnLJR9DhKThg7hvL72nzFH.jpg", "category": "Monitor & Displays", "in_stock": true}, {"id": 12, "name": "LG UltraGear 27GP950", "description": "Screen 27\" 4K UHD 3840x2160 144Hz Panel Nano IPS Response 1ms HDMI 2.1 G-Sync Compatible HDR400", "price": 799.0, "image": "./media/products/D-1.jpg", "category": "Monitor & Displays", "in_stock": true}, {"id": 13, "name": "ASUS ROG Swift PG27AQDM", "description": "Screen 27\" QHD 2560x1440 240Hz Panel OLED Response 0.03ms G-Sync Compatible HDR True Black 400", "price": 899.0, "image": "./media/products/asus-rog-swift-oled-pg27aqdm.jpg", "category": "Monitor & Displays", "in_stock": true}, {"id": 14, "name": "Dell Alienware AW2725DF", "description": "Screen 27\" QHD 2560x1440 280Hz Panel QD-OLED Response 0.03ms NVIDIA G-Sync AMD FreeSync Premium Pro", "price": 649.0, "image": "./media/products/monitor-alienware-aw2725df-pdp-hero.avif", "category": "Monitor & Displays", "in_stock": true}, {"id": 15, "name": "MSI MAG 274QRF-QD", "description": "Screen 27\" QHD 2560x1440 165Hz Panel Rapid IPS Response 1ms HDR Ready 95% DCI-P3 Color Gamut", "price": 450.0, "image": "./media/products/product_16421394998e3c22d5813d74e8ff6a05b8ef5e5c22.webp", "category": "Monitor & Displays", "in_stock": true}, {"id": 16, "name": "MacBook Air 13\" M1", "description": "Description: Screen 13.3\" Retina 2560x1600 CPU Apple M1 (8-core) RAM 8GB Unified Storage 256GB SSD GPU 7-core GPU Battery up to 18h", "price": 699.0, "image": "./media/products/0009424_macbook-air13-inch-m1-8-ram-256gb-ssd-space-grey.webp", "category": "Apple - Mac", "in_stock": true}, {"id": 17, "name": "MacBook Pro 13\" M1", "description": "Screen 13.3\" Retina 2560x1600 CPU Apple M1 (8-core) RAM 8GB Unified Storage 256GB SSD GPU 8-core GPU Battery up to 20h", "price": 999.0, "image": "./media/products/m1-macbook-pro-pp-header.png", "category": "Apple - Mac", "in_stock": true}, {"id": 18, "name": "MacBook Air 13\" M2", "description": "Screen 13.6\" Liquid Retina 2560x1664 CPU Apple M2 (8-core) RAM 8GB Unified Storage 256GB SSD GPU 8-core GPU Battery up to 18h", "price": 899.0, "image": "./media/products/406982-12-to-13-inch-laptops-apple-macbook-air-13-inch-2022-m2-8-core-10031728.png", "category": "Apple - Mac", "in_stock": true}, {"id": 19, "name": "MacBook Pro 14\" M3 Pro", "description": "Screen 14.2\" Liquid Retina XDR 3024x1964 CPU Apple M3 Pro (12-core) RAM 18GB Unified Storage 512GB SSD GPU 18-core GPU Battery up to 18h", "price": 1999.0, "image": "./media/products/cc7fe8ef4b13d34f688b89cd038a9873.jpg", "category": "Apple - Mac", "in_stock": true}, {"id": 20, "name": "MacBook Pro 16\" M3 Max", "description": "Screen 16.2\" Liquid Retina XDR 3456x2234 CPU Apple M3 Max (16-core) RAM 36GB Unified Storage 1TB SSD GPU 40-core GPU Battery up to 22h", "price": 3499.0, "image": "./media/products/apple-macbook-pro-16-inch-macbook-pro-16-inch-m3-max-16-core-silver-2023-good-_wZGrgse.webp", "category": "Apple - Mac", "in_stock": true}, {"id": 21, "name": "Logitech MX Master 3S", "description": "", "price": 99.0, "image": "./media/products/mx-master-3s-top-view-pale-grey.png", "category": "Mouse", "in_stock": true}, {"id": 22, "name": "Razer DeathAdder V3", "description": "", "price": 59.0, "image": "./media/products/RazerDeathAdderV3ProWhite1_1200x.webp", "category": "Mouse", "in_stock": true}, {"id": 23, "name": "SteelSeries Rival 5", "description": "", "price": 59.0, "image": "./media/products/UCqJ1lsSefnGLebIW7kE5OheMcFaHXLDf82BSfrG.webp", "category": "Mouse", "in_stock": true}, {"id": 24, "name": "Corsair M75 Wireless", "description": "", "price": 69.0, "image": "./media/products/HRYT2_AV1.jpeg", "category": "Mouse", "in_stock": true}, {"id": 25, "name": "Apple Magic Mouse", "description": "", "price": 79.0, "image": "./media/products/s-l400.jpg", "category": "Mouse", "in_stock": true}, {"id": 26, "name": "Keychron V6", "description": "", "price": 79.0, "image": "./media/products/V6M-R3.webp", "category": "Keyboard", "in_stock": true}, {"id": 27, "name": "Logitech MX Keys", "description": "", "price": 39.0, "image": "./media/products/mx-keys-business-key-features-backlighting.webp", "category": "Keyboard", "in_stock": true}, {"id": 28, "name": "Razer BlackWidow V4", "description": "", "price": 89.0, "image": "./media/products/razer-blackwidow-v4-hero-desktop.webp", "category": "Keyboard", "in_stock": true}, {"id": 29, "name": "SteelSeries Apex Pro", "description": "", "price": 129.0, "image": "./media/products/apex_pro_tkl_wl_img_buy_02.webp", "category": "Keyboard", "in_stock": true}, {"id": 30, "name": "NuPhy Node75", "description": "", "price": 49.0, "image": "./media/products/NuPhy_Node_75_Low-Profile_Lunar_White_f5f5f5_1800x_8307cd09-e40f-44ae-9f53-149_Z492zo6.webp", "category": "Keyboard", "in_stock": true}, {"id": 31, "name": "MSI Katana 15", "description": "15.6\" FHD 144Hz, Intel Core i7, RTX 4060, 16GB RAM, 1TB SSD. Great for AAA gaming.", "price": 1199.0, "image": "./media/products/product_174521807461ffa4f9c2de564cda2daeac3bf2e6e8.webp", "category": "Gaming", "in_stock": true}, {"id": 32, "name": "MSI Cyborg 15", "description": "15.6\" FHD 144Hz, Intel Core i7, RTX 4050, 16GB RAM, 512GB SSD. Lightweight gaming laptop.", "price": 999.0, "image": "./media/products/MSI_Cyborg_15__Black_Edition-800x800.png", "category": "Gaming", "in_stock": true}, {"id": 33, "name": "Rog", "description": "Rog", "price": 899.0, "image": "./media/products/2026-06-11_10_EU4ijAr.38.42.jpg", "category": "Gaming", "in_stock": true}];
+    var cart = JSON.parse(localStorage.getItem('aps_cart') || '[]');
+
+    function showDemoNotice(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function() { t.style.display = 'none'; }, 2600);
+    }
+
+    function saveCart() {
+      localStorage.setItem('aps_cart', JSON.stringify(cart));
+      var count = cart.reduce(function(a, i) { return a + i.qty; }, 0);
+      var b = document.getElementById('cart-badge');
+      b.textContent = count;
+      b.style.display = count > 0 ? 'flex' : 'none';
+    }
+
+    function addToCart(id) {
+      var p = PRODUCTS.find(function(x) { return x.id === id; });
+      if (!p) return;
+      var ex = cart.find(function(x) { return x.id === id; });
+      if (ex) ex.qty += 1;
+      else cart.push({ id: p.id, name: p.name, price: p.price, image: p.image, qty: 1 });
+      saveCart();
+      showDemoNotice('Added "' + p.name + '" to cart');
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(function(x) { return x.id !== id; });
+      saveCart();
+      renderCart();
+    }
+
+    function openCart() {
+      document.getElementById('cart-overlay').style.display = 'block';
+      document.getElementById('cart-sidebar').style.right = '0';
+      renderCart();
+    }
+    function closeCart() {
+      document.getElementById('cart-overlay').style.display = 'none';
+      document.getElementById('cart-sidebar').style.right = '-420px';
+    }
+    function renderCart() {
+      var list = document.getElementById('cart-items-list');
+      var total = 0;
+      if (!cart.length) {
+        list.innerHTML = '<div style="text-align:center;padding:40px;color:#888"><i class="fa-solid fa-cart-shopping" style="font-size:38px;margin-bottom:10px;display:block;color:#ccc"></i><p>Your cart is empty</p></div>';
+      } else {
+        list.innerHTML = cart.map(function(item) {
+          var sub = item.price * item.qty;
+          total += sub;
+          return '<div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f5f5f5">' +
+            '<img src="' + item.image + '" style="width:52px;height:52px;object-fit:contain;background:#f4f6f9;border-radius:8px;padding:4px">' +
+            '<div style="flex:1"><div style="font-size:13px;font-weight:600;color:#1a1a2e">' + item.name + '</div>' +
+            '<div style="font-size:12px;color:#888">Qty: ' + item.qty + '</div></div>' +
+            '<div style="text-align:right"><div style="font-weight:700;color:#2a6bd1;font-size:14px">$' + sub.toFixed(2) + '</div>' +
+            '<button onclick="removeFromCart(' + item.id + ')" style="border:none;background:none;color:#e53935;font-size:11px;cursor:pointer;margin-top:4px">Remove</button></div></div>';
+        }).join('');
+      }
+      document.getElementById('cart-total-display').textContent = '$' + total.toFixed(2);
+    }
+
+    function openCheckout() {
+      if (!cart.length) { showDemoNotice('Your cart is empty!'); return; }
+      closeCart();
+      document.getElementById('checkout-overlay').style.display = 'block';
+      document.getElementById('checkout-modal').style.display = 'block';
+      var total = 0;
+      document.getElementById('checkout-items-list').innerHTML = cart.map(function(item) {
+        var sub = item.price * item.qty;
+        total += sub;
+        return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #f5f5f5">' +
+          '<img src="' + item.image + '" style="width:44px;height:44px;object-fit:contain;background:#f4f6f9;border-radius:6px">' +
+          '<div style="flex:1"><div style="font-size:13px;font-weight:600">' + item.name + '</div><div style="font-size:11px;color:#888">Qty: ' + item.qty + '</div></div>' +
+          '<div style="font-size:13px;font-weight:700;color:#2a6bd1">$' + sub.toFixed(2) + '</div></div>';
+      }).join('');
+      document.getElementById('checkout-total-final').textContent = '$' + total.toFixed(2);
+      document.getElementById('confirm-total').textContent = '$' + total.toFixed(2);
+    }
+    function closeCheckout() {
+      document.getElementById('checkout-overlay').style.display = 'none';
+      document.getElementById('checkout-modal').style.display = 'none';
+    }
+    function confirmDemoOrder() {
+      cart = [];
+      saveCart();
+      closeCheckout();
+      showDemoNotice('Demo order confirmed! Thank you for visiting Angkor PC Shop.');
+    }
+
+    // Search
+    var sinput = document.getElementById('search-input');
+    var sbox = document.getElementById('search-suggestions');
+    function applySearch(q) {
+      q = (q || '').trim().toLowerCase();
+      showPage('home');
+      var shown = 0;
+      document.querySelectorAll('#home-product-grid .product-card').forEach(function(card) {
+        var match = !q || card.dataset.name.indexOf(q) !== -1 || card.dataset.category.toLowerCase().indexOf(q) !== -1;
+        card.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      var titleEl = document.getElementById('home-section-title');
+      if (q) {
+        titleEl.innerHTML = '<h2>Search results for "<span>' + q + '</span>"</h2><p>' + shown + ' product(s) found — <a href="javascript:void(0)" onclick="clearSearch()" style="color:var(--primary)">Clear search</a></p>';
+      } else {
+        titleEl.innerHTML = '<h2>Our <span>Products</span></h2><p>Browse our wide range of computers, laptops, and accessories (' + PRODUCTS.length + ' items)</p>';
+      }
+    }
+    function clearSearch() { sinput.value = ''; applySearch(''); }
+    document.getElementById('search-form').addEventListener('submit', function(e) {
+      e.preventDefault(); sbox.style.display = 'none'; applySearch(sinput.value);
+    });
+    sinput.addEventListener('input', function() {
+      var q = this.value.trim().toLowerCase();
+      if (q.length < 2) { sbox.style.display = 'none'; return; }
+      var hits = PRODUCTS.filter(function(p) { return p.name.toLowerCase().indexOf(q) !== -1 || p.category.toLowerCase().indexOf(q) !== -1; }).slice(0, 6);
+      if (!hits.length) { sbox.style.display = 'none'; return; }
+      sbox.innerHTML = hits.map(function(s) {
+        return '<div class="sugg-item" onclick="pickSugg(this)" data-name="' + s.name.replace(/"/g, '&quot;') + '"><span><i class="fa-solid fa-magnifying-glass" style="color:#9ca3af;margin-right:8px"></i>' + s.name + '</span><span class="sugg-price">$' + s.price.toFixed(2) + '</span></div>';
+      }).join('');
+      sbox.style.display = 'block';
+    });
+    function pickSugg(el) {
+      sinput.value = el.getAttribute('data-name');
+      sbox.style.display = 'none';
+      applySearch(sinput.value);
+    }
+    document.addEventListener('click', function(e) { if (!e.target.closest('.search-box')) sbox.style.display = 'none'; });
+
+    // Tabs & Category filters
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+      var pg = document.getElementById('page-' + pageId);
+      if (pg) pg.classList.add('active');
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.toggle('active', b.dataset.page === pageId); });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.tab-btn').forEach(function(btn) { btn.addEventListener('click', function() { showPage(btn.dataset.page); }); });
+
+    function filterCategory(cat) {
+      document.querySelectorAll('.cat-btn').forEach(function(b) { b.classList.toggle('cat-active', b.dataset.cat === cat); });
+      document.querySelectorAll('#home-product-grid .product-card').forEach(function(card) {
+        card.style.display = (!cat || card.dataset.category.indexOf(cat) !== -1) ? '' : 'none';
+      });
+    }
+    document.querySelectorAll('.shop-cat-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.shop-cat-btn').forEach(function(b) { b.classList.remove('cat-active'); });
+        btn.classList.add('cat-active');
+        var cat = btn.dataset.cat;
+        document.querySelectorAll('#shop-product-grid .product-card').forEach(function(card) {
+          card.style.display = (!cat || card.dataset.category.indexOf(cat) !== -1) ? '' : 'none';
+        });
+      });
+    });
+
+    var cform = document.querySelector('.contact-form');
+    if (cform) cform.addEventListener('submit', function(e) { e.preventDefault(); showDemoNotice('Message sent! Thank you for contacting Angkor PC Shop.'); this.reset(); });
+
+    function updateCountdown() {
+      var end = new Date(); end.setDate(end.getDate() + 5); end.setHours(23, 59, 59, 0);
+      var diff = Math.max(0, end - new Date());
+      var d = document.getElementById('d'), h = document.getElementById('h'), m = document.getElementById('m'), s = document.getElementById('s');
+      if (d) d.textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+      if (h) h.textContent = String(Math.floor(diff/3600000)%24).padStart(2,'0');
+      if (m) m.textContent = String(Math.floor(diff/60000)%60).padStart(2,'0');
+      if (s) s.textContent = String(Math.floor(diff/1000)%60).padStart(2,'0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+    saveCart();
+  </script>
+</body>
+</html>
